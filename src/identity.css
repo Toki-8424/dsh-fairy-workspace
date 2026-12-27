@@ -1,0 +1,11 @@
+.fw-profile{display:grid;gap:10px;margin-bottom:20px;font-size:13px}
+.fw-pair,.fw-profile label,.fw-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fw-pair label{flex:1 1 160px}.fw-pair input{width:100%;min-width:0;padding:8px;border-radius:8px;background:#ffffff0a;color:inherit;border:1px solid #ffffff35}
+.fw-profile input[type=checkbox]{accent-color:#d4ef55}
+.fw-hint{font:12px/1.5 var(--fz3-font);margin:6px 0;color:#babec6}
+.fw-profile a,.fw-hint a,.fw-hint button{color:#a7d8ff;text-decoration:underline;cursor:pointer}
+.fw-hint button{font:inherit;background:none;padding:0;border:0}
+.evn-tag::before{content:var(--fw-name,"Fairy");text-transform:uppercase}
+.evn-head em,.eva-quota i,.fz3-sb-text b,.evn-tag{display:inline-block;vertical-align:middle;max-width:10ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evn-tag{max-width:90%}
+.fz3-bill-seat:has(> :only-child:empty),.fz3-bill-seat:empty{display:none!important}

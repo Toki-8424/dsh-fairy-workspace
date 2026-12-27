@@ -1,0 +1,47 @@
+.evw-top{display:flex;min-width:0;flex:none;background:#14141d;padding-inline-start:var(--dsh-frame-leading-clearance,0px);pointer-events:auto}
+.evw-top:empty{display:none}
+/* Keep related quota values on one line, with room to wrap on narrow rails. */
+.fz3-bill-seat[data-fz3-bill-seat]{padding:2px 4px 1px}
+.fz3-bill-seat .fz3-bill:has(.eva-quota){padding:5px 9px;border-radius:7px}
+.fz3-bill-seat .eva-quota{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:3px 6px;font:500 10px/14px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+.fz3-bill-seat .eva-quota .eq-head{font-size:10px;line-height:14px;margin:0;gap:5px;align-items:baseline}
+.fz3-bill-seat .eva-quota i{font:italic 700 11px/14px -apple-system,sans-serif}
+.fz3-bill-seat .eva-quota small{font:400 9px/14px var(--fz3-display);letter-spacing:.04em}
+.fz3-bill-seat .eva-quota small:after{display:none}
+.fz3-bill-seat .eva-quota .eq-plan{border:0;padding:0;gap:4px;align-items:baseline;letter-spacing:-.18px}
+.fz3-bill-seat .eva-quota .eq-line :is(strong,b,code){font:600 10px/14px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+.fz3-bill-seat .eva-quota b{font-weight:750;font-size:11px}
+.fz3-bill-seat .eva-quota .eq-window{margin:0;flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 6px}
+.fz3-bill-seat .eq-window .eq-line{gap:6px;align-items:baseline}
+.fz3-bill-seat .eq-window code:empty{display:none}
+.fz3-bill-seat .eva-quota .eq-bar{order:3;flex:1 0 100%;height:3px;margin:0}
+.evw-side{min-width:0;flex:none;pointer-events:auto;padding:5px 0 6px}
+.evw-side .evf-recent{max-height:clamp(90px,calc(100cqh - 198px),min(46dvh,248px));padding-inline:8px}
+.evw-side .evf-heading{height:30px}
+.evw-side .evf-row{height:30px;margin-bottom:1px}
+.evw-side .evf-recent[data-sized]{max-height:none}
+.evw-side .evf-rows{max-height:none;overflow:visible}
+.evw-side .evf-recent[data-sized] .evf-groups{flex:1}
+.evw-side .evf-split{display:grid;place-items:center;position:relative;flex:none;height:14px;cursor:row-resize;touch-action:none;user-select:none;-webkit-app-region:no-drag;outline:none}
+.evf-split:before,.evf-split:after{content:'';grid-area:1/1;border-radius:4px}
+.evf-split:before{width:100%;height:1px;background:#ffffff26}
+.evf-split:after{width:36px;height:4px;background:#858996}
+.evf-split:is(:hover,:focus-visible,[data-moving]):before{background:#dcf94480}
+.evf-split:is(:hover,:focus-visible,[data-moving]):after{background:#dcf944}
+.evw-side .evf-groups{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:transparent transparent}
+.evw-side:hover .evf-groups{scrollbar-color:#ffffff42 transparent}
+.evw-top .evt-label{cursor:grab}
+.evt-group[data-drop=before]{box-shadow:-3px 0 #ddfa55}
+.evt-group[data-drop=after]{box-shadow:3px 0 #ddfa55}
+dialog.evf-dialog{pointer-events:auto}
+[data-sidebar-scrollport]:has(>.evw-side){display:flex;flex-direction:column}
+[data-sidebar-scrollport]:has(>.evw-side)>div:not(.evw-side){container-type:size;overflow:hidden;flex:1 0 88px;min-height:0}
+[data-sidebar-scrollport]:has(>.evw-side)>nav{order:3;position:static;display:flex;flex-flow:row nowrap;flex:none;gap:0;margin:0;padding:4px 0;background:#16171efc;border-top:1px solid #ffffff15;overflow-x:auto;scrollbar-width:thin}
+[data-sidebar-scrollport]:has(>.evw-side)>nav>div{border-inline:0}
+[data-sidebar-scrollport]:has(>.evw-side)>nav>*{flex:1 0 45px;min-width:0}
+[data-sidebar-scrollport]:has(>.evw-side)>nav button[aria-label]:has(svg):not(:only-child):first-child,
+[data-sidebar-scrollport]:has(>.evw-side)>nav button[aria-haspopup=menu],
+[data-sidebar-scrollport]:has(>.evw-side)>nav button[aria-describedby]{display:flex;flex-direction:column;justify-content:center;gap:3px;height:44px;min-width:0;padding:2px;width:100%;font-size:11px}
+[data-sidebar-scrollport]:has(>.evw-side)>nav button>span:nth-child(2){font-size:10px;line-height:14px;flex:none;min-width:0;max-width:100%;letter-spacing:-.3px}
+[data-sidebar-scrollport]:has(>.evw-side)>nav button[aria-label="自动化任务"]>span:nth-child(2){font-size:9px;letter-spacing:-.5px}
+@media(max-width:700px){.evw-top .evt-bar{height:42px;padding-left:5px;gap:2px}.evw-top .evt-open{max-width:115px}.evw-top .evt-label{max-width:110px}.evw-top .evt-all{padding:0 3px}}

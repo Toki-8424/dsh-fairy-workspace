@@ -1,0 +1,51 @@
+.eva-palette{display:grid;gap:10px;margin-bottom:18px}
+.eva-palette-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.eva-palette-options button{display:grid;grid-template-columns:1fr auto;gap:5px 8px;text-align:left;cursor:pointer;padding:8px 8px 11px;border-radius:12px;background:#18181b;border:1px solid #ffffff21;color:#eee;font:inherit}
+.eva-palette-options button:hover{border-color:#ffffff66}
+.eva-palette-options button[aria-pressed=true]{border-color:#d4ef55;box-shadow:0 0 0 1px #d4ef5526}
+.eva-palette-options button[aria-pressed=true]:after{content:'✓';color:#d4ef55;grid-area:2/2;padding-right:5px}
+.eva-palette-options strong,.eva-palette-options small{padding-left:5px;font-size:13px}
+.eva-palette-options small{grid-column:1/-1;font-size:11px;color:#b2b6c1}
+.eva-swatch{grid-column:1/-1;display:block;height:64px;border-radius:7px;background:radial-gradient(circle at 80% 45%,#4472b92b,transparent 23%),linear-gradient(100deg,#111113,#070708 60%,#0a0a0c);position:relative}
+[data-skin=blue] .eva-swatch{background:radial-gradient(ellipse at 80% 30%,#1e4889,transparent 50%),linear-gradient(115deg,#162643,#070d19 38%,#282054)}
+.eva-swatch:before{content:'';position:absolute;left:9%;top:22%;width:17%;height:3px;border-radius:2px;background:#d5f34a;box-shadow:0 10px #c9c9d5a1,0 20px #c9c9d55a,0 30px #c9c9d55a}
+.eva-swatch:after{content:'';position:absolute;left:80%;top:45%;transform:translate(-50%,-50%);width:31px;height:31px;border-radius:50%;border:1px dashed #83bcff96;background:radial-gradient(circle,#273679 16%,#4c9cff 17% 27%,#e1eeff 28% 45%,#3047cf 46% 56%,#bdedff 57% 60%,transparent 61%);filter:drop-shadow(0 0 6px #568bff70)}
+/* All black overrides are scoped. Removing this attribute restores the original blue theme. */
+html.eva-fusion[data-eva-palette='onyx']:not([data-fz3-theme='light']){
+  --evf-space:radial-gradient(ellipse 22% 48% at 87% 30%,#1735572e,transparent 86%),linear-gradient(108deg,#111113,#080809 34%,#070708 65%,#0a0a0c)!important;
+  --fz3-lime:#d4ef55;
+  & .fz3-atmos{opacity:.1!important}
+  & .evf-stars{filter:saturate(.65) brightness(.85)}
+  & .evf-recent{--evf-fg:#dedee2;--evf-dim:#a5a5ab;--evf-lime:#d4ef55}
+  & .evf-heading:before,& .evf-icon.evf-idle,& .fz3-sb-text i,& .evt-bar,& .evt-bar :is(.evt-all,.evt-close,.evt-plus),& .fz3-bill-seat .eva-quota,& [data-sidebar-scrollport]>nav{color:#a3a4aa!important}
+  & .fz3-sb-text b:before{color:#d4ef55!important}
+  & button[class*='_newSession']{background:linear-gradient(100deg,#d2ee4e0e,transparent)!important}
+  & button[class*='_newSession']:hover{background-color:#ffffff09!important}
+  & .evf-row[aria-current]{background:linear-gradient(95deg,#d7f43614,transparent)!important}
+  & .evt-active:after{box-shadow:0 0 6px #d4ef5533}
+  & .evf-live{background:#ffffff06;color:#8ec9ee}
+  & [data-sidebar-drawer]>[class*='_sidebarCol'],& .evt-menu,& dialog.evf-dialog{background:#151517!important;border-color:#343438!important}
+  & header:has(> [data-conversation-header-leading]),& [data-sidebar-right-panel] [data-dockkit-strip],& [data-sidebar-surface='tasks']>[class*='_subagentHeader']{--dsw-alias-label-secondary:#b4b5bc;--dsw-alias-label-caption:#989ba0;color:#c3c4ca}
+  & [data-sidebar-right-panel] [data-dockkit-tab][aria-selected='true']{background:linear-gradient(100deg,#ffffff0b,transparent)!important;color:#ededee!important}
+  & [data-chat-flow-kind='assistant-step']::before{color:#efefef}
+  & [data-chat-flow-kind='tool-call']>.evr-toggle{color:#dadbdf}
+  & [data-chat-flow-kind='user'] [class*='_bubble'],& [data-chat-flow-kind='user-message'] [class*='_bubble']{background:linear-gradient(112deg,#202023,#19191b)!important;color:#efefee!important}
+  & [class*='_centerCol'] :is([data-phase='active'],[data-content-phase='active']) [data-composer-seat]::before{background:linear-gradient(180deg,transparent,#080809 36px,#080809)!important}
+  & [data-goal-bar] [class$='_bar']{color:#c8c8cb}
+  & [data-goal-bar] [class$='_bar']::before{background:linear-gradient(95deg,#ffffff0a,transparent)!important}
+  & [data-composer-card]{background:linear-gradient(115deg,#1a1a1c,#141416)!important;color:#eaeae9;--dsw-alias-label-secondary:#b5b6bd;--dsw-alias-label-caption:#a3a3ab;--dsw-alias-label-tertiary:#99999e;box-shadow:inset 0 0 0 1px #ffffff12,inset 0 1px 0 #ffffff0c,0 12px 30px #0004!important}
+  & [data-composer-card]:focus-within{box-shadow:inset 0 0 0 1px #ffffff36,0 12px 30px #0004!important}
+  & [data-composer-card] :is([data-composer-placeholder],[class$='_placeholder']),& [data-composer-card] textarea::placeholder{color:#98999e!important}
+  & [data-composer-card] button[class*='_add']{background:#ffffff09!important;color:#cccdd1!important}
+  & [data-sidebar-surface='tasks'] .evn-panel{background:radial-gradient(ellipse 42% 24% at 50% 18%,#397cff20,transparent)!important}
+  & [data-sidebar-surface='tasks'] :is(.evn-standby,.evn-panel.evn-solo){background:radial-gradient(ellipse 50% 37% at 50% 50%,#306cea2e,transparent)!important}
+  & .evn-panel:before,& .evn-canvas:before,& .evn-dust{opacity:.34}
+  & .evn-stream{filter:saturate(.6) brightness(.77)}
+  & .evn-panel .evn-canvas [data-graph-node]{background:linear-gradient(120deg,#161719f9,#101012f7)!important;color:#e3e4e7!important;border-color:#ffffff24!important;box-shadow:inset 0 1px #ffffff04!important}
+  & .evn-panel .evn-canvas [data-graph-node][data-depth='0']{background:linear-gradient(112deg,#151c22fa,#101113fa)!important;border-color:#82cef65e!important;box-shadow:0 0 18px #419bee0b!important}
+  & .evn-panel .evn-canvas [data-graph-node]:has([data-card-bar=done]){background:#101514!important;border-color:#8fd2c345!important}
+  & .evn-panel .evn-canvas [data-graph-node]:is(:focus-visible,:hover,[aria-current=true],:has([data-card-bar=error])){border-color:var(--beam)!important}
+  & .evn-panel .evn-canvas [data-card-bar]{background:transparent!important}
+  & .evn-panel .evn-canvas :is([class*='_cardText'],[class*='_kindChip']){color:#b4b5bc!important}
+  & .evn-panel .evn-menu,& .evn-panel.evn-open+section[class*='_jobsDrawer'],& .evn-panel .evn-scale{background:#161619fa!important;border-color:#38383c!important}
+}

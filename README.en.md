@@ -1,0 +1,31 @@
+# Zenless Zone Zero — Fairy for DSH
+
+Open DSH Desktop once, disable other themes, save your work and fully quit DSH before running the installer or CLI.
+
+**Maintained by Toki · 1.0.0 · [中文](README.md)**
+
+[Download the desktop installer ZIP](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.0.0/Fairy-1.0.0-Install.zip) · [DSH package](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.0.0/dsh-fairy-workspace-1.0.0.tgz)
+
+Toki developed this edition on top of [SkyWingDN’s dsh-fairy-zzz 2.2.9](https://github.com/SkyWingDN/dsh-fairy-zzz), derived from [AssassinVIX’s original fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin). The eye and parts of the motion runtime come from [Chengzhibense’s Fairy-DSH](https://github.com/Chengzhibense/Fairy-DSH). Thank you to the upstream authors and contributors. See [attribution and licensing](NOTICE-fairy-dsh.md).
+
+Switch between Onyx and Star Blue, pin your work to a row of session tabs, search across workspaces and follow agents in a live graph. The right panel can close while the activity indicator keeps following your current session. Expand grouped tool results to inspect the original records.
+
+![Star Blue task network with sample data, design preview](screenshots/02-blue-network.png)
+
+## Setup
+
+Extract the full installer ZIP and double-click `Install.command` on macOS or `Install.cmd` on Windows. The scripts verify the bundled archive and install it to the desktop profile. Windows requires the DSH CLI on PATH and has not been tested on a physical Windows system. If the OS blocks an unsigned script, use the CLI below.
+
+Tested with macOS DSH Desktop 0.3.0-rc.5. Disable overlapping themes. From the directory containing the downloaded release archive, run the following command, substituting your actual profile name if needed.
+
+```sh
+dsh plugin --profile desktop add ./dsh-fairy-workspace-1.0.0.tgz
+```
+
+Restart DSH if necessary. Open **Settings → Fairy → 外观**. Choose a palette, change the displayed assistant name and greeting, then press **保存称呼**. The interface is primarily Chinese. The settings section keeps its original name. Personalization does not change model behavior.
+
+[Magpie](https://usemagpie.ai/) is optional. The bottom-left indicator reads a local snapshot up to 15 minutes old for recognized Codex Pro Lite and GLM Coding Lite plans. Uncertain matches are withheld. Disable quota display in Appearance. Users of a shared host may see the same quota summary. The optional Magpie guide has no access to quota data.
+
+Without your own media the plugin uses a built-in eye animation and text greetings. Only configure trusted local speech software. Synthesis sends text to the local engine and saves audio on the DSH host. See [setup](docs/SETUP.md). Disable the plugin or run `dsh plugin --profile desktop remove dsh-fairy-workspace` to roll back. Restore the previous theme separately.
+
+Unofficial, non-commercial fan work. No affiliation with miHoYo, HoYoverse, DeepSeek or Magpie. All character and trademark rights belong to their respective owners. This source-available derivative carries MITNC-1.0 restrictions. See [license](LICENSE) and [notices](NOTICE-fairy-dsh.md).

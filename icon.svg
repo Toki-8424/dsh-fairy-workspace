@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="绝区零——Fairy——DSH皮肤">
+  <defs>
+    <linearGradient id="space" x2=".8" y2="1"><stop stop-color="#182741"/><stop offset="1" stop-color="#060912"/></linearGradient>
+    <linearGradient id="ion" x2="1" y2="1"><stop stop-color="#a7faff"/><stop offset=".5" stop-color="#66bcff"/><stop offset="1" stop-color="#9273ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#458dff" stop-opacity=".65"/><stop offset="1" stop-color="#2344e0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#space)"/>
+  <circle cx="90" cy="90" r="78" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="90" cy="90" r="57" stroke="#669ff0" stroke-width="2" stroke-dasharray="1 8" opacity=".65"/>
+    <circle cx="90" cy="90" r="45" stroke="url(#ion)" stroke-width="9" stroke-dasharray="110 31.37" transform="rotate(-8 90 90)"/>
+    <ellipse cx="90" cy="90" rx="75" ry="21" transform="rotate(-32 90 90)" stroke="#d1f6ff" stroke-width="4"/>
+  </g>
+  <circle cx="90" cy="90" r="23" fill="#0d1930"/>
+  <path d="M90 64 Q94 86 116 90 Q94 94 90 116 Q86 94 64 90 Q86 86 90 64Z" fill="#f1ffff"/>
+  <circle cx="144" cy="45" r="9" fill="#d8f741"/>
+</svg>

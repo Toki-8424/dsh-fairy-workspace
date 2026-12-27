@@ -1,0 +1,68 @@
+/* One viewport surface. The body-level star canvas sits between it and the UI. */
+html.eva-fusion:not([data-fz3-theme='light']) {
+  --evf-space: radial-gradient(ellipse 36% 73% at 87% 29%,#163875c4,transparent 93%),radial-gradient(ellipse 36% 61% at 100% 85%,#302159ab,transparent 92%),radial-gradient(ellipse max(340px,27vw) 92% at 0 33%,#1a2948,transparent),linear-gradient(119deg,#0b1121,#070d19 42%,#080e1d 69%,#0a142b);
+  background:var(--evf-space) fixed!important;
+  color-scheme:dark;
+}
+html.eva-fusion:not([data-fz3-theme='light']):not(:has([data-sidebar-right-session][data-sidebar-right-open]:not([hidden]))) {
+  --evf-space:radial-gradient(ellipse 43% 59% at 98% 50%,#1c366989,transparent),radial-gradient(ellipse max(340px,27vw) 92% at 0 33%,#162640,transparent),linear-gradient(120deg,#0a1221,#070d19 51%,#091327);
+}
+html.eva-fusion:not([data-fz3-theme='light']) {
+  & body,& body > :is(#root,#app),& [class*='_frame']:has(> [class*='_centerCol']),& [class*='_centerCol'],& [data-rightbar-col],& [class*='_centerCol'] [class*='_root'][data-phase],& [data-shell-bottom],& .kiGsTW_root {
+    background:transparent!important;
+  }
+  & body::before,& body::after{display:none!important}
+  & [class*='_centerCol']{border-left-color:transparent!important}
+  & [class*='_frame']:not([data-sidebar-drawer]) > [class*='_sidebarCol'],
+  & [class*='_frame']:not([data-sidebar-drawer]) > [class*='_sidebarCol'] > [class*='_root'] {
+    border-right-color:transparent!important;background:transparent!important;
+  }
+  & [data-sidebar-drawer] > [class*='_sidebarCol']{background:#101b30!important}
+  & header:has(> [data-conversation-header-leading]),& .kiGsTW_header{
+    background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important;
+    --dsw-alias-label-secondary:#aec1df;--dsw-alias-label-caption:#90a7ca;
+  }
+  & [data-conversation-tabs] [aria-selected='true']{color:#dcf661!important}
+  & [data-conversation-tabs] [aria-selected='true']::after{background:#d8f64d!important;border-radius:3px}
+  & [data-conversation-region='chat'] [class*='_runningDivider']{background:transparent!important}
+  /* Preserve drag targets and native feedback. Fullscreen and floating panes must remain opaque. */
+  & [data-sidebar-right-panel='push'] [data-dockkit-host='dock'] > section,
+  & [data-sidebar-right-panel='push'] [data-dockkit-empty]{background:transparent!important;border-left-color:transparent!important}
+  & [data-sidebar-right-panel='fullscreen'] :is([data-dockkit-host='dock'] > section,[data-dockkit-empty]){background:var(--evf-space)!important}
+  & [data-sidebar-right-panel='push'] [data-dockkit-host='dock'][data-dockkit-column='0'] > section:has([data-dockkit-tab]:focus-visible){border-left-color:#74dfff38!important}
+  & [data-sidebar-right-panel] [data-dockkit-strip]{color:#9cb5d8;--dsw-alias-label-secondary:#acbfdb;--dsw-alias-label-caption:#91abce}
+  & [data-sidebar-right-panel] [data-dockkit-tab][aria-selected='true']{background:linear-gradient(100deg,#7db8ff12,transparent)!important;color:#deebff!important}
+  & [data-sidebar-right-panel] [data-dockkit-divider]::after{--dsw-alias-label-caption:#77ddff}
+  & [data-sidebar-surface='tasks'],& [data-sidebar-surface='tasks'] > [class*='_subagentHeader']{
+    background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+  }
+  & [data-sidebar-surface='tasks'] > [class*='_subagentHeader']{color:#b5c9ea;--dsw-alias-label-secondary:#b2c7e3;--dsw-alias-label-caption:#99b4d6}
+  & [data-sidebar-surface='tasks'] .evn-panel{background:radial-gradient(ellipse 49% 29% at 50% 19%,#397cff5e,transparent)!important}
+  & [data-sidebar-surface='tasks'] :is(.evn-standby,.evn-panel.evn-solo){background:radial-gradient(ellipse 49% 39% at 50% 50%,#306cea70,transparent)!important}
+  /* Hide the scrolling transcript behind the sticky composer without a hard cutoff. */
+  & [class*='_centerCol'] [data-composer-seat][data-conversation-region='composer']{background:transparent!important}
+  & [class*='_centerCol'] [data-phase='active'] [data-composer-seat]::before,
+  & [class*='_centerCol'] [data-content-phase='active'] [data-composer-seat]::before{
+    content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,transparent,#091324fa 36px,#0a1528fa);
+    mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+  }
+  & [data-goal-bar] [class$='_bar']{box-shadow:none!important;color:#c8d6ea;border-radius:10px!important}
+  & [data-goal-bar] [class$='_bar']::before{background:linear-gradient(105deg,#263c5b91,#1c304952)!important}
+  & [data-composer-card]{
+    --dsw-alias-label-secondary:#b7c9e5;--dsw-alias-label-caption:#9bb1d2;--dsw-alias-label-tertiary:#91a7c5;
+    background:radial-gradient(ellipse at 95% 125%,#234a774f,transparent 62%),linear-gradient(130deg,#192a45f5,#102039eb)!important;
+    border-color:transparent!important;border-radius:21px!important;color:#e6f0ff;
+    box-shadow:inset 0 0 0 1px #8dc5ff20,inset 0 1px 0 #8adeff25,0 6px 24px #0002!important;
+    transition:box-shadow .2s ease;
+  }
+  & [data-composer-card]:focus-within{border-color:transparent!important;box-shadow:inset 0 0 0 1px #7bdcff66,0 0 22px #508dff1a!important}
+  & [data-composer-card] :is([data-composer-placeholder],[class$='_placeholder']),& [data-composer-card] textarea::placeholder{color:#9eb2ce!important}
+  & [data-composer-card] button[class*='_primary']:enabled{background:#d9f739!important;color:#101925!important;box-shadow:0 0 15px #d9f73914}
+  & [data-composer-card] button[class*='_primary']:enabled:hover{background:#e6ff65!important}
+  & [data-composer-card] button[class*='_primary']:enabled svg{color:#101925!important}
+  & [data-composer-card] button[class*='_add']{background:#a8ceff10!important;color:#d6e3f7!important}
+  & [data-composer-card] button[class*='_add']:hover{background:#a8ceff22!important}
+  & *::-webkit-scrollbar-thumb{background:#81aed636!important;background-clip:padding-box!important}
+  & *::-webkit-scrollbar-thumb:hover{background:#7ad9ff8a!important;background-clip:padding-box!important}
+}
