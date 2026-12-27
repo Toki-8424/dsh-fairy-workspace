@@ -85,10 +85,14 @@ export function apply(ctx) {
   const get = ['GET']
   const releases=releaseService()
   register('release',get,req=>releases.check(new URL(req.url,'http://localhost').searchParams.get('manual')==='1'))
-  register('release-download',['POST'],async req=>{
+  register('release-progress',get,()=>releases.progress())
+  register('release-download',['POST'],async (req,status)=>{
     if(req.headers['x-fairy-action']!=='download'||req.headers['sec-fetch-site']!=='same-origin')throw new SyntaxError()
     const {version,digest}=await body(req)
-    return releases.stage(version,digest)
+    try{return await releases.stage(version,digest)}catch(e){
+      status(502)
+      return {error:['timeout','network','checksum','changed','download'].includes(e.kind)?e.kind:'storage'}
+    }
   })
   register('assets',['GET','HEAD'],null,'prefix')
   register('audio',['GET','HEAD'],null,'prefix')

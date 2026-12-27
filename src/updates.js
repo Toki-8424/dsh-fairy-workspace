@@ -3,7 +3,7 @@ const updateListeners=new Set()
 let updateState={auto:true}, updater
 function subscribeUpdates(fn){updateListeners.add(fn);return ()=>updateListeners.delete(fn)}
 function startUpdates(ctx){
-  let timer,disposed=false
+  let timer,disposed=false,stopProgress
   function publish(patch){
     if(disposed)return
     updateState={...updateState,...patch}
@@ -29,17 +29,40 @@ function startUpdates(ctx){
       schedule(3600000)
     }
   }
+  function watchProgress(digest){
+    const controller=new AbortController()
+    const {signal}=controller
+    let next=setTimeout(poll,500)
+    async function poll(){
+      try{
+        const response=await fetch('/fairy-workspace/release-progress',{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(3000)])})
+        if(!response.ok)return
+        const p=await response.json()
+        if(signal.aborted||p.digest!==digest||!Number.isSafeInteger(p.total)||p.total<=0||!Number.isSafeInteger(p.received)||p.received<0||p.received>p.total)return
+        const retry=p.attempt>1&&p.attempt<=4?'第 '+(p.attempt-1)+'/3 次重试 · ':''
+        const percent=Math.floor(100*p.received/p.total)
+        const message=retry+(percent===100?'下载 100%，正在校验…':'正在下载 '+percent+'%')
+        if(message!==updateState.message)publish({message})
+      }catch{}finally{
+        if(!signal.aborted)next=setTimeout(poll,500)
+      }
+    }
+    return ()=>{clearTimeout(next);controller.abort()}
+  }
   async function install(info){
     if(disposed||updateState.busy||updateState.done||!info?.available||info!==updateState.info)return
     let installing=false
-    publish({busy:true,message:'正在下载并校验安装包…'})
+    publish({busy:true,message:'正在下载 0%'})
     try{
       const manager=ctx.remote?.pluginManager
       if(!manager?.installBundle){publish({message:'请从 GitHub 下载并手动安装。'});return}
       const {version,digest}=info
-      const response=await fetch('/fairy-workspace/release-download',{method:'POST',headers:{'content-type':'application/json','x-fairy-action':'download'},body:JSON.stringify({version,digest}),signal:AbortSignal.timeout(150000)})
+      stopProgress=watchProgress(digest)
+      const response=await fetch('/fairy-workspace/release-download',{method:'POST',headers:{'content-type':'application/json','x-fairy-action':'download'},body:JSON.stringify({version,digest}),signal:AbortSignal.timeout(240000)})
       const result=await response.json()
-      if(!response.ok||result.version!==version||result.digest!==digest||!result.path.replaceAll('\\','/').endsWith('/'+digest+'/dsh-fairy-workspace-'+version+'.tgz'))throw Error()
+      stopProgress()
+      if(!response.ok)throw Error(result?.error||'download')
+      if(result.version!==version||result.digest!==digest||typeof result.path!=='string'||!result.path.replaceAll('\\','/').endsWith('/'+digest+'/dsh-fairy-workspace-'+version+'.tgz'))throw Error('checksum')
       if(disposed)return
       installing=true
       publish({message:'校验通过，DSH 正在安装…'})
@@ -50,9 +73,18 @@ function startUpdates(ctx){
       if(!value||value.error||value.bundle!==PKG||value.version!==version||!['applied','restart-required'].includes(value.application))throw Error()
       publish({done:true,message:value.application==='applied'?'已更新到 v'+version:'安装完成，保存工作后请重启 DSH。'})
       clearTimeout(timer)
-    }catch{
-      publish({message:installing?'无法确认安装成功，请到 DSH 插件页核对版本。必要时可从 GitHub 重装旧版。':'下载或校验失败，未安装。请重新检查更新或从 GitHub 下载。'})
-    }finally{publish({busy:false});if(!updateState.done)schedule(86400000)}
+    }catch(err){
+      const errors={
+        timeout:'下载超时，请检查网络或系统代理后重试。',
+        network:'网络连接失败，请检查网络或系统代理后重试。',
+        checksum:'安装包校验失败，请重新检查更新。',
+        storage:'无法保存安装包，请检查磁盘空间和写入权限。',
+        changed:'发布版本已变化，请重新检查更新。',
+        download:'下载失败，请稍后重试或从 GitHub 下载。'
+      }
+      const code=err?.name==='TimeoutError'?'timeout':err?.name==='TypeError'?'network':err?.message
+      publish({message:installing?'无法确认安装成功，请到 DSH 插件页核对版本。':'未安装。'+(Object.hasOwn(errors,code)?errors[code]:errors.download)})
+    }finally{stopProgress?.();stopProgress=null;publish({busy:false});if(!updateState.done)schedule(86400000)}
   }
   function toggle(auto){
     try{localStorage.setItem(updateKey,auto?'on':'off')}catch{}
@@ -65,7 +97,7 @@ function startUpdates(ctx){
   const fresh=cache?.info?.current===FAIRY_VERSION&&age>=0&&age<86400000
   publish({auto,busy:false,done:false,info:fresh?cache.info:null,message:''})
   schedule(fresh?86400000-age:0)
-  return ()=>{disposed=true;clearTimeout(timer)}
+  return ()=>{disposed=true;clearTimeout(timer);stopProgress?.()}
 }
 function UpdateEntry({settings=false}){
   const state=React.useSyncExternalStore(subscribeUpdates,()=>updateState)
