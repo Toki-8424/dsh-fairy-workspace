@@ -238,7 +238,7 @@
         }
       }, [])
 
-      const [eyeHidden, setEyeHidden] = useState(() => readBool(EYE_KEY, false))
+      const [eyeHidden, setEyeHidden] = useState(() => readBool(EYE_KEY, true))
 
       const [surfaceAway, setSurfaceAway] = useState(false)
       useEffect(() => {
@@ -577,7 +577,7 @@
       }, [customPos, applyPos, clampPos])
 
       useEffect(() => {
-        const syncEye = () => setEyeHidden(readBool(EYE_KEY, false))
+        const syncEye = () => setEyeHidden(readBool(EYE_KEY, true))
         const onReset = () => {
           try { localStorage.removeItem(POS_KEY) } catch {}
           setCustomPos(null)
@@ -1043,7 +1043,7 @@
             )
           : null,
 
-        phase !== 'boot' && !eyeHidden
+        phase !== 'boot' && (phase !== 'dock' || !eyeHidden)
           ? h(
               'div',
               {
@@ -1178,7 +1178,8 @@
           })
         }
 
-      mount('conversation.input.left', {id:'fairy-workspace-selection', order:41}, props => typeof props.useProjection === 'function' ? h(EvaSelection, props) : null)
+        guard('task-panel',()=>installFairyTasks(ctx))
+        mount('conversation.input.left', {id:'fairy-workspace-selection', order:41}, props => typeof props.useProjection === 'function' ? h(EvaSelection, props) : null)
         mount('sidebar.brand.mark', { id: 'fairy-workspace-brandmark', priority: 100 }, BrandMark)
 
         mount('sidebar.brand.name', { id: 'fairy-workspace-brandname', priority: 100 }, BrandName)

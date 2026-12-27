@@ -666,7 +666,7 @@
         }
       }, [])
 
-      const [eyeHidden, setEyeHidden] = useState(() => readBool(EYE_KEY, false))
+      const [eyeHidden, setEyeHidden] = useState(() => readBool(EYE_KEY, true))
       const toggleEye = () => {
         const next = !eyeHidden
         setEyeHidden(next)
@@ -1011,7 +1011,7 @@
                 h(
                   'div',
                   { className: 'fz3-set-pane-head' },
-                  h('div', { className: 'fz3-set-label' }, '显示眼徽'),
+                  h('div', { className: 'fz3-set-label' }, '显示聊天区悬浮眼徽'),
                   h('button', {
                     type: 'button',
                     className: 'fz3-set-switch',
@@ -1020,7 +1020,7 @@
                     onClick: toggleEye,
                   }),
                 ),
-                h('div', { className: 'fz3-set-desc' }, '只在工作区显示，切到插件等页面自动收起'),
+                h('div', { className: 'fz3-set-desc' }, '默认关闭。开启后可按住右键拖动，不影响右侧任务管理中的眼徽。'),
               ),
               h(
                 'div',

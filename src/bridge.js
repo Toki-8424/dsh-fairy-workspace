@@ -35,7 +35,7 @@ function evaReadList(key) {
   return []
 }
 function EvaWorkspace({services}) {
-  const [ws, sessions, statuses, nav] = services
+  const [ws, sessions, statuses, nav, sessionApi] = services
   const useSource = source => React.useSyncExternalStore(
     useCallback(fn => source.subscribe(fn),[source]), () => source.getSnapshot())
   const w = useSource(ws), s = useSource(sessions), t = useSource(statuses)
@@ -84,7 +84,8 @@ function EvaWorkspace({services}) {
   const start = wid => nav.startSession(wid || undefined)
   const props = {items,active,ids:evaRememberTab(ids,active),setIds,open,start,reveal}
   return h(React.Fragment,null,
-    top && createPortal(h(EvaTabs,{...props,workspaces:w.items}),top),
+    top && createPortal(h(React.Fragment,null,h(EvaTabs,{...props,workspaces:w.items}),
+      h(FairyTaskButton,{active,byId:s.byId,statuses:t,nav,sessionApi})),top),
     side && createPortal(h(EvaRecent,{...props,search:()=>setMode('all')}),side),
     mode && h(EvaFinder,{...props,mode,close:()=>setMode(null)}))
 }
@@ -95,7 +96,7 @@ function EvaWorkspaceEntry({host}) {
     function connect() {
       const get = name => host.get(name)
       const sources = [get('workspaces')?.list,get('sessions')?.list,get('uiSession:sessionStatus') ?? get('uiSession.sessionStatus'),get('uiWorkspace')]
-      if (sources.every(Boolean)) set(sources)
+      if (sources.every(Boolean)) set([...sources,get('sessions')])
       else timer=setTimeout(connect,1500)
     }
     connect()

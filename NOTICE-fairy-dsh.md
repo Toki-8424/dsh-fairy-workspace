@@ -1,8 +1,10 @@
-# Attribution for dsh-fairy-workspace 1.2.1
+# Attribution for dsh-fairy-workspace 1.3.0
 
 Modified and maintained by Toki. This version separates host services, client modules, settings, workspace navigation, the task graph, palettes and local quota display. It changes rendering and idle cleanup, and replaces the updater and bundled media flow. The eye geometry and motion retain the Apache notices below. Gallery images use synthetic examples.
 
 The 27 files under `assets/media/` were copied unchanged from [SkyWingDN/dsh-fairy-zzz](https://github.com/SkyWingDN/dsh-fairy-zzz) version 2.2.9. The H.D.D clip with original sound and five base greetings were collected by [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin). The poster is the upstream video frame. The 20 numbered variations come from SkyWingDN's expanded greeting library. These demo greetings include fan-made or synthetic recordings. No voice weights, training samples or engine are bundled. The game clip and character rights belong to miHoYo / HoYoverse. The code licenses do not confer rights to game media. This is unofficial fan work for personal non-commercial use. No official endorsement or separate redistribution grant is claimed.
+
+The standalone session graph references the task view and sidebar integration in [Better Sidebar 0.35.1](https://github.com/omdsh-dev/DSH-better-sidebar), Copyright (c) 2026 dsh-external, [MIT](licenses/Better-Sidebar-MIT.txt). Fairy implements its own session projection and tree layout using DSH services. The Better Sidebar runtime is optional.
 
 The following historical upstream notice describes the upstream distribution, its assets and its licensing. References to upstream media and internal documentation relate to that version only.
 

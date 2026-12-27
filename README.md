@@ -1,12 +1,12 @@
 # 绝区零——Fairy——DSH皮肤
 
-**DSH 0.4.0-rc.1 用户**　升级后皮肤消失时，请直接安装下方 1.2.1，无需卸载或开启版本豁免。
+**DSH 0.4.0-rc.1 用户**　升级后皮肤消失时，请直接安装下方 1.3.0，无需卸载或开启版本豁免。
 
 **安装或升级前**　打开一次 DSH 桌面版，停用其他皮肤，保存工作后完全退出 DSH，再运行安装脚本或命令。
 
-**Toki 改编与维护 · v1.2.1 · [English](README.en.md)**
+**Toki 改编与维护 · v1.3.0 · [English](README.en.md)**
 
-**[⬇ 下载一键安装包（macOS / Windows）](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.2.1/Fairy-1.2.1-Install.zip)**　·　[下载 DSH 原包](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.2.1/dsh-fairy-workspace-1.2.1.tgz)　·　[版本说明及校验值](https://github.com/Toki-8424/dsh-fairy-workspace/releases/tag/v1.2.1)
+**[⬇ 下载一键安装包（macOS / Windows）](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.3.0/Fairy-1.3.0-Install.zip)**　·　[下载 DSH 原包](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.3.0/dsh-fairy-workspace-1.3.0.tgz)　·　[版本说明及校验值](https://github.com/Toki-8424/dsh-fairy-workspace/releases/tag/v1.3.0)
 
 > 本版由 Toki 在 **[SkyWingDN 的 dsh-fairy-zzz 2.2.9](https://github.com/SkyWingDN/dsh-fairy-zzz)** 基础上二次开发。该项目源自 **[AssassinVIX 的 fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin)**。眼徽和部分动画来自 **[Chengzhibense 的 Fairy-DSH](https://github.com/Chengzhibense/Fairy-DSH)**。感谢三位作者及上游贡献者。项目保留[完整署名与许可说明](NOTICE-fairy-dsh.md)。
 
@@ -23,6 +23,14 @@
 </details>
 
 以上四张图为早期版本的合成数据设计示意，具体布局随 DSH 版本和窗口大小变化。
+
+## 独立任务面板
+
+打开对话，点击顶部「全部」旁的「任务管理」。窄窗口里按钮显示为三层图标。右栏显示当前会话的动态眼徽和工作陪伴语。有子代理时，点击卡片打开对应会话，点击右侧的减号折叠分支。按住 Shift 点击入口可以改用浮窗。
+
+![Fairy 独立任务面板，示例会话](screenshots/06-task-panel.png)
+
+仅安装 Fairy 即可使用。感谢 [Better Sidebar](https://github.com/omdsh-dev/DSH-better-sidebar) 的任务视图设计。Fairy 直接读取 DSH 提供的会话关系和状态，保留对原侧栏的适配，不包含团队任务编辑器、终端或文件管理器。聊天区悬浮眼徽默认关闭，可在「设置 → Fairy → 外观」重新打开，已有手动选择会保留。
 
 ## 顶部工作区与任务状态
 
@@ -54,15 +62,15 @@
 **已经启用 DSH 命令行**　复制这一行即可安装，无需先下载附件。
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.2.1/dsh-fairy-workspace-1.2.1.tgz
+dsh plugin --profile desktop add https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.3.0/dsh-fairy-workspace-1.3.0.tgz
 ```
 
 **已有本地安装包**
 
-兼容范围为 `^0.3.0-rc.5 || 0.4.0-rc.1`。请先停用其他接管相同界面的皮肤。使用发布附件 `dsh-fairy-workspace-1.2.1.tgz`，在附件所在目录运行以下命令。使用其他配置时，替换 `desktop`。
+兼容范围为 `^0.3.0-rc.5 || 0.4.0-rc.1`。请先停用其他接管相同界面的皮肤。使用发布附件 `dsh-fairy-workspace-1.3.0.tgz`，在附件所在目录运行以下命令。使用其他配置时，替换 `desktop`。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-fairy-workspace-1.2.1.tgz
+dsh plugin --profile desktop add ./dsh-fairy-workspace-1.3.0.tgz
 ```
 
 若未启用 DSH 命令行，也可以解压安装包，在 DSH 的插件管理中以本地目录安装含 `package.json` 的 `package` 目录。链接安装后请保留该目录。确认插件已启用，再按宿主提示刷新。命令行安装的版本如未出现，请重启 DSH。主机和网页端须同时加载。
