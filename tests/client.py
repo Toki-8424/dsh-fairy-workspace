@@ -36,6 +36,9 @@ async function test(){
   sessions.set({byId:{...original,c:{id:'c',origin:'subagent',parentId:'a',title:'检查布局'}}});
   live.set(new Map([['a',{running:true}],['c',{running:true}]]));await wait();
   check(q('.fwt-link')&&q('.fwt-card[data-id=c][data-state=running]'),'child');
+  check(q('.fwt-grid .fwt-branch')&&q('.fwt-summary').textContent.includes('运行中 01'),'parallel');
+  q('.fwt-view').click();await wait();check(!q('.fwt-grid')&&q('.fwt-view'),'tree');
+  q('.fwt-view').click();await wait();check(q('.fwt-grid'),'network');
   q('.fwt-card[data-id=c]').click();check(opened.child==='c','navigation');
   q('.fwt-toggle').click();await wait();check(!q('.fwt-card[data-id=c]'),'fold');
   q('.fwt-toggle').click();live.set(new Map([['c',{completionFailed:true}]]));await wait();

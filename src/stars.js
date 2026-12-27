@@ -58,7 +58,8 @@ function evaFusion(){
     }
     observer.observe(document.body,{childList:true,subtree:true})
     const next=document.querySelector('.evt-bar'),head=document.querySelector('header > [data-conversation-header-leading]')?.parentElement
-    const tasks=[...document.querySelectorAll('[data-sidebar-surface="tasks"]')].find(e=>e.getBoundingClientRect().width>1)
+    const visible=e=>{const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>0&&r.left<innerWidth&&e.checkVisibility?.()!==false}
+    const tasks=[...document.querySelectorAll('.fwt-graph')].find(visible) || [...document.querySelectorAll('[data-sidebar-surface="tasks"]')].find(visible)
     if(bar!==next||panel!==tasks||header!==head){
       resize.disconnect();bar=next;panel=tasks;header=head
       for(const el of [bar,panel,header])if(el)resize.observe(el)
@@ -109,7 +110,7 @@ function evaFusion(){
     ctx.globalAlpha=1
     if(!motion.matches)timer=setTimeout(paint,55)
   }
-  const seats='.evt-bar,[data-sidebar-surface="tasks"],[data-conversation-header-leading]'
+  const seats='.evt-bar,.fwt-graph,[data-sidebar-surface="tasks"],[data-conversation-header-leading]'
   const observer=new MutationObserver(records=>{
     if(layout)return
     if((panel&&!panel.isConnected)||(bar&&!bar.isConnected)||(header&&!header.isConnected))return schedule()

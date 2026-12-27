@@ -12,6 +12,14 @@ async function verify(){
  const stop=evaFusion();evaSetWorkers(3);await delay();const field=q('canvas.evf-stars'),bitmap=()=>field.toDataURL(),x=field.offsetLeft,start=bitmap();check(q('.evf-live')?.textContent==='并行中 3'&&q('.evf-working'),'closed');check(getComputedStyle(field).pointerEvents==='none','input')
  await delay();check((start!==bitmap())!==matchMedia('(prefers-reduced-motion: reduce)').matches,'animation');const panel=document.createElement('div');panel.dataset.sidebarSurface='tasks';document.body.append(panel);await delay();check(!q('.evf-live')&&field.offsetLeft<x&&field.offsetLeft<panel.offsetLeft,'overlap');panel.remove();await delay();check(q('.evf-live')&&field.offsetLeft===x,'restore');evaSetWorkers(0);await delay();check(!q('.evf-live')&&!q('.evf-working'),'idle');stop();check(!q('.evf-stars,.evf-live,.eva-fusion'),'cleanup');q('output').textContent='PASS'}verify().catch(e=>q('output').textContent=e.message)
 </script>'''
+html=html.replace("panel.remove();await delay();check(q('.evf-live')", """
+ panel.remove();const own=document.createElement('div');own.className='fwt-graph';own.style.cssText='position:fixed;right:0;top:0;width:410px;height:100%';document.body.append(own);await delay();
+ check(!q('.evf-live')&&field.offsetLeft===own.offsetLeft-202&&field.offsetLeft+field.offsetWidth===innerWidth,'independent seam');
+ const ink=field.getContext('2d').getImageData(0,0,field.width,field.height).data;
+ const split=Math.floor(202*field.width/field.offsetWidth);let left=0,right=0;
+ for(let i=3;i<ink.length;i+=4)if(ink[i]>5){if((i>>2)%field.width<split)left++;else right++}
+ check(left>100&&right>100,'glyphs across border');own.style.width='320px';window.dispatchEvent(new Event('resize'));await delay();check(field.offsetLeft===own.offsetLeft-202,'resized');
+ own.remove();await delay();check(q('.evf-live')""")
 with tempfile.TemporaryDirectory() as tmp:
  f=Path(tmp)/'test.html';f.write_text(html)
  for mode in [[],['--force-prefers-reduced-motion']]:
