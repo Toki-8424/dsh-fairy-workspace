@@ -1,4 +1,4 @@
-# Attribution for dsh-fairy-workspace 1.3.0
+# Attribution for dsh-fairy-workspace 1.3.1
 
 Modified and maintained by Toki. This version separates host services, client modules, settings, workspace navigation, the task graph, palettes and local quota display. It changes rendering and idle cleanup, and replaces the updater and bundled media flow. The eye geometry and motion retain the Apache notices below. Gallery images use synthetic examples.
 

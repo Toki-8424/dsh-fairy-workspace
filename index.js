@@ -2,6 +2,7 @@
 import { readQuota, readModelQuota } from './lib/quota.js'
 import { media, serve } from './lib/storage.js'
 import { createVoice } from './lib/voice.js'
+import { releaseService } from './lib/releases.js'
 
 export const name = 'fairy-workspace'
 export const inject = ['webServer']
@@ -82,6 +83,13 @@ export function apply(ctx) {
     }}))
   }
   const get = ['GET']
+  const releases=releaseService()
+  register('release',get,req=>releases.check(new URL(req.url,'http://localhost').searchParams.get('manual')==='1'))
+  register('release-download',['POST'],async req=>{
+    if(req.headers['x-fairy-action']!=='download'||req.headers['sec-fetch-site']!=='same-origin')throw new SyntaxError()
+    const {version,digest}=await body(req)
+    return releases.stage(version,digest)
+  })
   register('assets',['GET','HEAD'],null,'prefix')
   register('audio',['GET','HEAD'],null,'prefix')
   register('media',get,media)

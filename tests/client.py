@@ -27,6 +27,14 @@ async function test(){
     pane=ReactDOM.createRoot(document.body.appendChild(document.createElement('div')));
     services.sidebarRight={openTab(k){check(k===kind,'kind');pane.render(h(slots[k],{useTabInfo:()=>({tab:{visible:true}})}))}};
   }
+  const current='''+repr(__import__('json').loads((root/'package.json').read_text())['version'])+''',version='9.1.2',digest='f'.repeat(64),path='/test/'+digest+'/dsh-fairy-workspace-'+version+'.tgz';
+  let downloads=0,installs=0,checks=0,offline=false;
+  window.fetch=async(url,opt)=>{
+    if(url.endsWith('release-download')){downloads++;check(JSON.parse(opt.body).digest===digest&&opt.headers['x-fairy-action']==='download','download');return Response.json({version,digest,path})}
+    if(url.includes('/release')){checks++;if(offline)throw Error();return Response.json({current,available:native||checks>1,version,digest,notes:'Test <img>'})}
+    return Response.json({});
+  };
+  ctx.remote={pluginManager:{async installBundle(spec,opt){check(spec==='file:'+path&&opt.enabled&&opt.requestId,'install');installs++;return {ok:true,value:{application:native?'applied':'failed',bundle:'dsh-fairy-workspace',version}}}}};
   plugin.apply(ctx);
  const view=ReactDOM.createRoot(q('#test'));view.render(h('div',null,h(slots['fairy-workspace-tabs']),h(slots['fairy-workspace-skin']),h(slots['fairy-workspace-brandname']),h(slots['fairy-workspace-settings'],{})));await wait();
  check(document.querySelectorAll('.evt-group').length===2 && q('.evt-tab[data-state=waiting]') && q('.evt-tab[data-state=running]'),'workspace bridge');
@@ -62,11 +70,19 @@ async function test(){
  const inputs=document.querySelectorAll('.fw-pair input'),set=(i,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(inputs[i],v);inputs[i].dispatchEvent(new Event('input',{bubbles:true}))};
  set(0,'Orbit <b>');set(1,'小林');await wait();q('.fw-profile button').click();await wait();check(q('.fz3-brandname b').textContent==='Orbit <b>'&&!q('.fz3-brandname b b'),'safe label');check(JSON.parse(localStorage.getItem('fairy-workspace.display.v1')).owner==='小林','owner');
  q('.fw-profile input[type=checkbox]').click();await wait();check(!JSON.parse(localStorage.getItem('fairy-workspace.display.v1')).quota,'quota');q('[data-skin=blue]').click();await wait();check(document.documentElement.dataset.evaPalette==='blue','palette');q('.fw-profile .fz3-set-linkbtn').click();await wait();check(q('.fz3-brandname b').textContent==='Fairy','reset');
+  q('.fz3-boot-skip')?.click();await new Promise(done=>setTimeout(done,800));q('.fz3-skip2')?.click();await wait();
+  check(checks===1&&!!q('.fw-update')===native,'automatic check '+checks+' '+q('.fz3-layer').dataset.phase);
+  offline=true;q('.fw-check button').click();await wait();check(q('.fw-check').textContent.includes('检查失败'),'offline');
+  offline=false;q('.fw-check button').click();await wait();check(q('.fw-name-line .fw-update'),'badge');
+  q('.fw-update').click();await wait();check(q('dialog[open] .fw-notes')&&!q('.fw-notes img'),'notes');
+  q('.fw-release button').click();await wait();check(!downloads&&!q('.fw-release'),'cancel');
+  q('.fw-update').click();await wait();q('.fw-install').click();await wait();check(downloads===1&&installs===1&&!!q('.fw-update')!==native,'one install');
+  if(!native)check(q('.fw-release').textContent.includes('核对版本'),'install failure');
   view.unmount();clean.reverse().forEach(fn=>fn?.());check(!kind&&!q('style[data-plugin],.evf-stars,.fwt-graph,.fwt-trigger')&&!document.documentElement.style.getPropertyValue('--fw-name'),'dispose');out.textContent='PASS'
 }test().catch(e=>out.textContent=e.stack)</script>'''
 for key in ['uiSession:sessionStatus','uiSession.sessionStatus']:
  with tempfile.TemporaryDirectory() as temp:
   f=Path(temp)/'test.html';f.write_text(html.replace('uiSession.sessionStatus',key))
   print(key)
-  r=subprocess.run([chrome,'--headless','--disable-background-networking','--disable-gpu','--no-first-run','--user-data-dir='+temp+'/chrome','--virtual-time-budget=3200','--dump-dom',f.as_uri()],capture_output=True,text=True,timeout=25,check=True)
+  r=subprocess.run([chrome,'--headless','--disable-background-networking','--disable-gpu','--no-first-run','--user-data-dir='+temp+'/chrome','--virtual-time-budget=5000','--dump-dom',f.as_uri()],capture_output=True,text=True,timeout=25,check=True)
   result=r.stdout.split('<output>')[1].split('</output>')[0];print(result);assert result=='PASS'

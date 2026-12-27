@@ -997,6 +997,7 @@
             { className: 'fz3-set-card' },
             h(ProfilePanel),
             h(EvaPalette),
+            h(UpdateEntry,{settings:true}),
             h(
               'div',
               { className: 'fz3-set-card-head' },

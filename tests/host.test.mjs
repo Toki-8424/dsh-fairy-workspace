@@ -32,7 +32,10 @@ async function call(path,method='GET',input,headers={'content-type':'application
 }
 test('isolated registration and no startup writes',async()=>{
   assert.equal(name,'fairy-workspace')
-  assert.deepEqual([...routes.keys()].sort(),['assets','audio','engine','eva-quota','health','media','mood','tts','voice-home'].map(k=>'/fairy-workspace/'+k))
+  assert.deepEqual([...routes.keys()].sort(),['assets','audio','engine','eva-quota','health','media','mood','release','release-download','tts','voice-home'].map(k=>'/fairy-workspace/'+k))
+  assert.equal((await call('release-download')).status,405)
+  assert.equal((await call('release-download','POST',{})).status,400)
+  assert.equal((await call('release-download','POST',{}, {'sec-fetch-site':'cross-site','x-fairy-action':'download'})).status,403)
   assert.deepEqual(await readdir(tmp),[])
 })
 test('fresh unique quota windows only, without account data',async()=>{

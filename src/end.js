@@ -1032,12 +1032,12 @@
         phase === 'dock'
           ? h(
               'div',
-              { className: 'fz3-sb-brand', 'aria-hidden': 'true' },
-              h('span', { className: 'fz3-sb-logo', dangerouslySetInnerHTML: { __html: eyeSvg('sbbrand') } }),
+              { className: 'fz3-sb-brand' },
+              h('span', { className: 'fz3-sb-logo', 'aria-hidden':true, dangerouslySetInnerHTML: { __html: eyeSvg('sbbrand') } }),
               h(
                 'span',
                 { className: 'fz3-sb-text' },
-                h('b', null, h(AssistantLabel)),
+                h('span',{className:'fw-name-line'},h('b', null, h(AssistantLabel)),h(UpdateEntry)),
                 h('i', null, 'Ⅲ型总序式集成泛用人工智能'),
               ),
             )
@@ -1136,6 +1136,7 @@
         })
 
         guard('display', () => ctx.effect(installProfile))
+        guard('updates', () => ctx.effect(()=>startUpdates(ctx)))
         guard('eva-palette', () => ctx.effect(installEvaPalette))
         guard('eva-network', () => ctx.effect(installEvaNetwork))
         guard('eva-fusion', () => ctx.effect(evaFusion))
