@@ -1,9 +1,9 @@
 @echo off
 setlocal
 pushd "%~dp0" || exit /b 1
-set "pkg=dsh-fairy-workspace-1.3.3.tgz"
+set "pkg=dsh-fairy-workspace-1.3.4.tgz"
 where dsh >nul 2>nul || (echo Enable the DSH CLI first. & goto fail)
-powershell.exe -NoProfile -NonInteractive -Command "if ((Get-FileHash -LiteralPath $env:pkg -Algorithm SHA256 -ErrorAction Stop).Hash -ne 'a14b265e694e5980331f64ca2e83aa9971caae6beed07541219fc9c6c918515d') {exit 1}" || goto fail
+powershell.exe -NoProfile -NonInteractive -Command "if ((Get-FileHash -LiteralPath $env:pkg -Algorithm SHA256 -ErrorAction Stop).Hash -ne '88929a3c1e6bcfb10ffbbe9303b044d488eab9004e1fbb9d58e6957fa56a2d5e') {exit 1}" || goto fail
 call dsh plugin --profile desktop add "./%pkg%" --ignore-scripts
 if errorlevel 1 goto fail
 echo Installed Fairy. Disable other themes, save work and restart DSH.

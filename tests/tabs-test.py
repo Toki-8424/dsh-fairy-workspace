@@ -25,7 +25,14 @@ async function test(){
  check(matchMedia('(prefers-reduced-motion: reduce)').matches?style.animationName==='none':style.animationDuration==='3.84s','motion');
  await click('.evt-label');check(q('.evt-label').dataset.state==='running'&&all('.evt-tab').length===2,'fold');await click('.evt-label');
  await click('.evt-all');check(all('.evt-filter').length===4 && all('.evt-heading').length===5 && all('.evt-result').length===2,'all');
- const rect=q('.evt-picker').getBoundingClientRect();check(rect.width>0 && rect.left>=0 && rect.right<=innerWidth && rect.bottom<=innerHeight,'screen bounds');
+  const rect=q('.evt-picker').getBoundingClientRect();check(rect.width>0 && rect.left>=0 && rect.right<=innerWidth && rect.bottom<=innerHeight,'screen bounds');
+  const bar=q('.evt-filters').getBoundingClientRect();
+  for(const b of all('.evt-filter')){
+    const r=b.getBoundingClientRect(),text=document.createRange();text.selectNodeContents(b.firstChild);
+    const t=text.getBoundingClientRect();check(r.height>=40 && !b.title,'full filter button');
+    for(const x of [r.left+2,(t.left+t.right)/2,r.right-2])for(const y of [r.top+2,t.top+1,(t.top+t.bottom)/2,t.bottom-1,r.bottom-2])check(document.elementFromPoint(x,y)===b,'filter hit');
+  }
+  for(let x=bar.left+1;x<bar.right;x+=3)check(document.elementFromPoint(x,bar.top+18).matches('.evt-filter'),'filter gap');
  await click('[data-scope=opened]');check(all('.evt-heading').length===3 && all('.evt-result').length===6,'opened workspaces');
  if (location.hash==='#preview')return;
  await click('[data-scope=running]');check(all('.evt-heading').length===2 && all('.evt-result').length===2,'active');

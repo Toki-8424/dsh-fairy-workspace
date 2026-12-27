@@ -20,10 +20,11 @@ after(async()=>{
   assert.match(basename(tmp),/^fairy-host-\w+$/)
   await rm(tmp,{recursive:true,force:true})
 })
-async function call(path,method='GET',input,headers={'content-type':'application/json'}) {
+async function call(path,method='GET',input,headers={'content-type':'application/json'},remoteAddress) {
   const url = '/fairy-workspace/'+path
   const route = routes.get(url.split(/[?]/)[0]) || routes.get('/fairy-workspace/'+path.split('/')[0])
   const req = Object.assign(Readable.from(input ? [Buffer.from(JSON.stringify(input))] : []),{method,url,headers})
+  if(remoteAddress)req.socket={remoteAddress}
   let data='',status,response
   const res = new Writable({write(buf,_,cb){data+=buf.toString();cb()}})
   res.writeHead = (code,h={})=>{status=code;response=h}
@@ -35,9 +36,17 @@ test('isolated registration and no startup writes',async()=>{
   assert.deepEqual([...routes.keys()].sort(),['assets','audio','engine','eva-quota','health','media','mood','release','release-download','release-progress','tts','voice-home'].map(k=>'/fairy-workspace/'+k))
   assert.deepEqual((await call('release-progress')).data,{})
   assert.equal((await call('release-download')).status,405)
-  assert.equal((await call('release-download','POST',{})).status,400)
+  assert.equal((await call('release-download','POST',{})).status,403)
   assert.equal((await call('release-download','POST',{}, {'sec-fetch-site':'cross-site','x-fairy-action':'download'})).status,403)
   assert.deepEqual(await readdir(tmp),[])
+})
+test('only desktop loopback may omit origin metadata, and still needs JSON and action',async()=>{
+  const post=(extra={},ip='127.0.0.1')=>call('release-download','POST',{}, {host:'127.0.0.1:56310','x-fairy-action':'download','content-type':'text/plain',...extra},ip)
+  // Invalid content type stops before any external request, after the origin check.
+  assert.equal((await post()).status,400)
+  assert.equal((await post({'sec-fetch-site':'same-origin'})).status,400)
+  for(const h of [{origin:'https://other.invalid'},{'sec-fetch-site':'same-site'},{'sec-fetch-site':'cross-site'},{host:'other.invalid:56310'},{'x-fairy-action':''}])assert.equal((await post(h)).status,403)
+  assert.equal((await post({},'192.0.2.1')).status,403)
 })
 test('fresh unique quota windows only, without account data',async()=>{
   const file = join(tmp,'.config','magpie','quotas.json')

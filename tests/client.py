@@ -75,7 +75,8 @@ async function test(){
   offline=true;q('.fw-check button').click();await wait();check(q('.fw-check').textContent.includes('检查失败'),'offline');
   offline=false;q('.fw-check button').click();await wait();check(q('.fw-name-line .fw-update'),'badge');
   q('.fw-update').click();await wait();check(q('dialog[open] .fw-notes')&&!q('.fw-notes img'),'notes');
-  q('.fw-release button').click();await wait();check(!downloads&&!q('.fw-release'),'cancel');
+  check(q('.fw-release .fw-agent textarea').value.includes('SHA-256'),'agent instructions');
+  q('.fw-release footer button:not(.fw-install)').click();await wait();check(!downloads&&!q('.fw-release'),'cancel');
   q('.fw-update').click();await wait();q('.fw-install').click();await wait();check(downloads===1&&installs===1&&!!q('.fw-update')!==native,'one install');
   if(!native)check(q('.fw-release').textContent.includes('核对版本'),'install failure');
   view.unmount();clean.reverse().forEach(fn=>fn?.());check(!kind&&!q('style[data-plugin],.evf-stars,.fwt-graph,.fwt-trigger')&&!document.documentElement.style.getPropertyValue('--fw-name'),'dispose');out.textContent='PASS'

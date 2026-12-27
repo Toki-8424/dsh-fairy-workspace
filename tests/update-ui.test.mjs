@@ -4,6 +4,19 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
 const source=readFileSync(new URL('../src/updates.js',import.meta.url),'utf8')
+test('copy text uses fixed release URLs and never interpolates release notes or malformed versions',()=>{
+  const instructions=runInNewContext(source+'\nupdateInstructions')
+  for(const version of [undefined,'1.2.3;echo unsafe','1.2.3\nunsafe','latest']){
+    const {prompt,cli}=instructions({available:true,version,notes:'unsafe',url:'unsafe'})
+    assert.equal(cli,'');assert.match(prompt,/releases\/latest/);assert.doesNotMatch(prompt,/unsafe/)
+  }
+})
+test('a failed version check still offers the Agent fallback',async()=>{
+  const api=runInNewContext(source+'\nstartUpdates({});({check:updater.check,state:()=>updateState})',{
+    FAIRY_VERSION:'1.3.4',AbortSignal,fetch:async()=>{throw Error('offline')},setTimeout(){},clearTimeout(){}
+  })
+  await api.check(true);assert.equal(api.state().failed,true);assert.equal(api.state().busy,false)
+})
 const info={current:'1.3.1',version:'1.3.3',digest:'a'.repeat(64),available:true}
 const staged={...info,path:`/tmp/${info.digest}/dsh-fairy-workspace-${info.version}.tgz`}
 function setup(download,progress){

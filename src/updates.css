@@ -17,3 +17,14 @@ html[data-eva-palette=onyx] .fw-release{background:#191a1e}
 .fw-notes{white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto;padding:12px;background:#ffffff08;border-radius:10px}
 .fw-release .fw-install{background:var(--update-color);color:#10151a}
 :is(.fw-check,.fw-release) button:disabled{opacity:.55;cursor:default}
+.fw-agent{box-sizing:border-box;width:100%;min-width:0;padding:12px;border:1px solid color-mix(in srgb,var(--update-color) 28%,transparent);background:color-mix(in srgb,var(--update-color) 5%,transparent);border-radius:12px;text-align:left;white-space:normal;font:13px/1.5 system-ui;color:#eef5ff}
+.fw-agent>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.fw-agent p{margin:7px 0;color:#c4cddd}
+.fw-agent textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;user-select:text;cursor:text;min-height:60px;font:12px/1.6 system-ui;border:1px solid #ffffff20;color:#e5edf5;background:#0003;padding:6px 8px;border-radius:6px;overflow-wrap:anywhere}
+.fw-agent textarea:focus{outline:1px solid var(--update-color)}
+.fw-agent summary,.fw-changes summary{cursor:pointer;padding:6px 0;color:var(--update-color);font-size:12px}
+.fw-agent details button{margin-top:7px}
+.fw-agent p[role=status]{color:var(--update-color)}
+.fw-release .fw-error{color:#ffbf91}
+.fw-release .fw-notes{max-height:20vh}
+@media(max-height:580px),(max-width:400px){.fw-release{padding:14px;max-height:94vh}.fw-release footer{position:sticky;bottom:0;padding:6px 0;background:inherit}}

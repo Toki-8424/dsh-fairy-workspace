@@ -65,11 +65,14 @@ html[data-eva-palette=blue] .evt-picker{background:linear-gradient(125deg,#18253
 .evt-picker input{border:1px solid #ffffff16;background:#09090b88;border-radius:8px;color:inherit;font:inherit;padding:7px 10px;min-width:0;outline:none}
 .evt-picker input:focus{border-color:#ccdf7355}
 .evt-filters,.evt-summary{display:flex;align-items:center;justify-content:space-between}
-.evt-filters{border-bottom:1px solid #ffffff12;margin:5px 0;flex-wrap:wrap}
-.evt-bar .evt-filter{padding:9px 3px;gap:4px;color:#a6a6ae;font-size:12px;position:relative}
+.evt-picker,.evt-picker .evt-filters,.evt-picker .evt-filter{-webkit-app-region:no-drag;pointer-events:auto}
+.evt-picker .evt-filters{position:relative;z-index:2;flex:none;border-bottom:1px solid #ffffff12;margin:3px 0;flex-wrap:wrap;align-items:stretch;gap:0}
+.evt-picker .evt-filters .evt-filter{position:relative;flex:1 0 0;min-width:max-content;min-height:40px;margin:0;padding:0 5px;gap:4px;align-items:center;justify-content:center;line-height:1.4;color:#a6a6ae;font-size:12px;touch-action:manipulation}
+.evt-picker .evt-filters .evt-filter:hover{background:#ffffff18;color:#fff}
+.evt-picker .evt-filter :is(small,span),.evt-picker .evt-filter::before,.evt-picker .evt-filter::after{pointer-events:none}
 .evt-filter small{color:#8dd4f8;font:11px Menlo,monospace}
 .evt-filter[data-scope=waiting] small{color:#f6bd75}
-.evt-bar .evt-filter[aria-pressed=true]{color:#daf454;font-weight:600}
+.evt-picker .evt-filters .evt-filter[aria-pressed=true]{color:#daf454;font-weight:600}
 .evt-filter[aria-pressed=true]:after{content:'';position:absolute;left:10%;right:10%;height:2px;bottom:-1px;background:currentColor}
 .evt-list{min-height:50px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff25 transparent}
 .evt-picker .evt-list button{width:100%;justify-content:flex-start;padding:7px 9px;gap:9px}

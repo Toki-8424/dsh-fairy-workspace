@@ -272,7 +272,7 @@ function EvaTabPicker({anchor,items,active,current,open,start,workspaces=[],grou
     h('input',{placeholder:'搜索工作区或对话','aria-label':'搜索工作区或对话',value:query,
       onChange:e=>{setQuery(e.target.value);setFolds(new Map());}}),
     h('div',{className:'evt-filters'},filters.map(([k,title,n])=>button('filter',title,()=>setScope(k),
-      {key:k,'data-scope':k,'aria-pressed':mode===k},title,n && h('small',null,n)))),
+      {key:k,title:undefined,'data-scope':k,'aria-pressed':mode===k},title,n && h('small',null,n)))),
     h('div',{className:'evt-list'},sections.length ? sections : h('div',{className:'evt-empty'},term?'没有匹配的对话':'暂无工作区')),
     h('div',{className:'evt-summary'},sections.length+' 个工作区 · '+total+' 个对话',h('span',null,'↑ ↓ 选择　↵ 打开')));
 }

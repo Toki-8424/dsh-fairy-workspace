@@ -87,7 +87,15 @@ export function apply(ctx) {
   register('release',get,req=>releases.check(new URL(req.url,'http://localhost').searchParams.get('manual')==='1'))
   register('release-progress',get,()=>releases.progress())
   register('release-download',['POST'],async (req,status)=>{
-    if(req.headers['x-fairy-action']!=='download'||req.headers['sec-fetch-site']!=='same-origin')throw new SyntaxError()
+    // Desktop checks dsh-app://app, then strips Origin and Sec-Fetch-Site.
+    // Only accept that header shape on the authenticated loopback route.
+    const site=req.headers['sec-fetch-site']
+    const desktop=site===undefined && req.headers.origin===undefined &&
+      ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket?.remoteAddress) &&
+      /^(127\.0\.0\.1|localhost|\[::1\]):\d+$/.test(req.headers.host||'')
+    if(req.headers['x-fairy-action']!=='download'||(site!=='same-origin'&&!desktop)){
+      status(403);return {error:'forbidden'}
+    }
     const {version,digest}=await body(req)
     try{return await releases.stage(version,digest)}catch(e){
       status(502)
