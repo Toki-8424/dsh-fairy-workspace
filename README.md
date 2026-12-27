@@ -2,9 +2,9 @@
 
 **首次安装前**　打开一次 DSH 桌面版，停用其他皮肤，保存工作后完全退出 DSH，再运行安装脚本或命令。
 
-**Toki 改编与维护 · v1.0.0 · [English](README.en.md)**
+**Toki 改编与维护 · v1.1.0 · [English](README.en.md)**
 
-**[⬇ 下载一键安装包（macOS / Windows）](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.0.0/Fairy-1.0.0-Install.zip)**　·　[下载 DSH 原包](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.0.0/dsh-fairy-workspace-1.0.0.tgz)　·　[版本说明及校验值](https://github.com/Toki-8424/dsh-fairy-workspace/releases/tag/v1.0.0)
+**[⬇ 下载一键安装包（macOS / Windows）](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.1.0/Fairy-1.1.0-Install.zip)**　·　[下载 DSH 原包](https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.1.0/dsh-fairy-workspace-1.1.0.tgz)　·　[版本说明及校验值](https://github.com/Toki-8424/dsh-fairy-workspace/releases/tag/v1.1.0)
 
 > 本版由 Toki 在 **[SkyWingDN 的 dsh-fairy-zzz 2.2.9](https://github.com/SkyWingDN/dsh-fairy-zzz)** 基础上二次开发。该项目源自 **[AssassinVIX 的 fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin)**。眼徽和部分动画来自 **[Chengzhibense 的 Fairy-DSH](https://github.com/Chengzhibense/Fairy-DSH)**。感谢三位作者及上游贡献者。项目保留[完整署名与许可说明](NOTICE-fairy-dsh.md)。
 
@@ -22,6 +22,14 @@
 
 四张图均为合成数据设计示意，具体布局随 DSH 版本和窗口大小变化。
 
+## 开场动画与语音来源
+
+安装即含 [H.D.D 开场视频及音效](assets/media/boot-opt.mp4)、[封面](assets/media/poster.jpg) 和 [25 条预录问候](assets/media/voice)。早晨、中午、下午、晚上、深夜各 5 条。每天首次打开时播放，也可在「设置 → Fairy → 外观」重播。问候可离线播放，朗读任意回复另需自备语音引擎。
+
+- 27 个媒体文件原样取自 [SkyWingDN/dsh-fairy-zzz 2.2.9](https://github.com/SkyWingDN/dsh-fairy-zzz#来源与致谢)。开场视频、原片音效和 5 条基础问候由 [AssassinVIX](https://github.com/AssassinVIX/fairy-zzz-plugin) 整理，另 20 条编号问候来自 SkyWingDN 扩充的语音库。[原项目演示](https://www.bilibili.com/video/BV1d4HK6eE3g)
+- 《绝区零》角色、画面与开场素材权利归米哈游 / HoYoverse 等权利人所有。问候包含同人制作或合成语音。仅供个人非商业使用，未获官方背书，代码许可不涵盖游戏素材。详见[来源声明](NOTICE-fairy-dsh.md)。
+- 偏好无媒体版本的用户可下载 [v1.0.0](https://github.com/Toki-8424/dsh-fairy-workspace/releases/tag/v1.0.0)。
+
 ## 安装
 
 **桌面用户**　先保存工作并停用原 Fairy 皮肤或其他接管侧栏的主题。下载上方安装 ZIP，完整解压后，在 macOS 双击 `Install.command`，在 Windows 双击 `Install.cmd`。成功后重新打开 DSH。脚本只安装到 `desktop` 配置，不会自动关闭 DSH。若系统拦截未签名脚本，请使用下方命令，无需关闭安全保护。Windows 需先启用 `dsh` 命令，尚未在 Windows 实机验证。
@@ -29,15 +37,15 @@
 **已经启用 DSH 命令行**　复制这一行即可安装，无需先下载附件。
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.0.0/dsh-fairy-workspace-1.0.0.tgz
+dsh plugin --profile desktop add https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.1.0/dsh-fairy-workspace-1.1.0.tgz
 ```
 
 **已有本地安装包**
 
-目标版本 `^0.3.0-rc.5`，已在 macOS 桌面版 0.3.0-rc.5 验证。请先停用其他接管相同界面的皮肤。使用发布附件 `dsh-fairy-workspace-1.0.0.tgz`，在附件所在目录运行以下命令。使用其他配置时，替换 `desktop`。
+目标版本 `^0.3.0-rc.5`，已在 macOS 桌面版 0.3.0-rc.5 验证。请先停用其他接管相同界面的皮肤。使用发布附件 `dsh-fairy-workspace-1.1.0.tgz`，在附件所在目录运行以下命令。使用其他配置时，替换 `desktop`。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-fairy-workspace-1.0.0.tgz
+dsh plugin --profile desktop add ./dsh-fairy-workspace-1.1.0.tgz
 ```
 
 若未启用 DSH 命令行，也可以解压安装包，在 DSH 的插件管理中以本地目录安装含 `package.json` 的 `package` 目录。链接安装后请保留该目录。确认插件已启用，再按宿主提示刷新。命令行安装的版本如未出现，请重启 DSH。主机和网页端须同时加载。
@@ -52,6 +60,6 @@ dsh plugin --profile desktop add ./dsh-fairy-workspace-1.0.0.tgz
 ## 安全与维护
 
 - [媒体、朗读、数据和回退](docs/SETUP.md) · [开发与测试](docs/DEVELOPMENT.md) · [更新记录](CHANGELOG.md) · [发布指南](docs/PUBLISH.md)
-- 仅使用可信的本地语音引擎。安装包不含游戏视频、海报、预录语音、语音模型、个人设置或账号缓存。默认提供眼徽开场和文字问候。插件不会自动安装 Magpie 或从旧维护者的仓库自行更新。
+- 仅使用可信的本地语音引擎。安装包不含语音模型、个人设置或账号缓存。插件不会自动安装 Magpie 或从旧维护者的仓库自行更新。
 - 本项目为非官方同人作品，供个人非商业使用。与米哈游、HoYoverse、DeepSeek 及 Magpie 无官方隶属关系。《绝区零》、Fairy 名称和相关角色权利归各自权利人所有。
 - 本版由 Toki 独立维护，基于有许可的上游代码修改。请阅读 [许可全文](LICENSE) 和 [来源与修改说明](NOTICE-fairy-dsh.md)。包含 MITNC-1.0 下游限制，并非标准 MIT 或 OSI 开源许可。

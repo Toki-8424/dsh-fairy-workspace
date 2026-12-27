@@ -1,6 +1,8 @@
-# Attribution for dsh-fairy-workspace 1.0.0
+# Attribution for dsh-fairy-workspace 1.1.0
 
-Modified and maintained by Toki. This version separates host services, client modules, settings, workspace navigation, the task graph, palettes and local quota display. It changes rendering and idle cleanup, and replaces the updater and bundled media flow. The eye geometry and motion retain the Apache notices below. Gallery images use synthetic examples. The original boot clip, poster and recorded greetings are **excluded** from this release. The optional user media folder is outside this package.
+Modified and maintained by Toki. This version separates host services, client modules, settings, workspace navigation, the task graph, palettes and local quota display. It changes rendering and idle cleanup, and replaces the updater and bundled media flow. The eye geometry and motion retain the Apache notices below. Gallery images use synthetic examples.
+
+The 27 files under `assets/media/` were copied unchanged from [SkyWingDN/dsh-fairy-zzz](https://github.com/SkyWingDN/dsh-fairy-zzz) version 2.2.9. The H.D.D clip with original sound and five base greetings were collected by [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin). The poster is the upstream video frame. The 20 numbered variations come from SkyWingDN's expanded greeting library. These demo greetings include fan-made or synthetic recordings. No voice weights, training samples or engine are bundled. The game clip and character rights belong to miHoYo / HoYoverse. The code licenses do not confer rights to game media. This is unofficial fan work for personal non-commercial use. No official endorsement or separate redistribution grant is claimed.
 
 The following historical upstream notice describes the upstream distribution, its assets and its licensing. References to upstream media and internal documentation relate to that version only.
 

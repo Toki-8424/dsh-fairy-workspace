@@ -1,6 +1,6 @@
 {
   "name":"dsh-fairy-workspace",
-  "version":"1.0.0",
+  "version":"1.1.0",
   "type":"module",
   "author":"Toki",
   "license":"SEE LICENSE IN LICENSE",
@@ -9,7 +9,7 @@
   "engines":{"dsh":"^0.3.0-rc.5"},
   "exports":{".":"./index.js","./client":"./client.js","./icon":"./assets/icon-180.png","./locale/*.json":"./locale/*.json"},
   "icon":"assets/icon-180.png",
-  "files":["index.js","client.js","lib/*.js","cordis.patch.yml","locale/*.json","assets/icon-180.png","assets/anton/Anton-Regular.woff2","assets/anton/OFL.txt","icon.svg","screenshots.json","screenshots/*.png","README.en.md","CHANGELOG.md","NOTICE-fairy-dsh.md","licenses","docs/*.md"],
+  "files":["index.js","client.js","lib/*.js","cordis.patch.yml","locale/*.json","assets/icon-180.png","assets/anton/Anton-Regular.woff2","assets/anton/OFL.txt","assets/media/boot-opt.mp4","assets/media/poster.jpg","assets/media/voice/greet-*.mp3","icon.svg","screenshots.json","screenshots/*.png","README.en.md","CHANGELOG.md","NOTICE-fairy-dsh.md","licenses","docs/*.md"],
   "scripts":{"build":"node tools/build.mjs","test":"node --test tests/*.test.mjs","prepack":"npm run build"},
   "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","immediately":true,"inject":[]}}
 }
