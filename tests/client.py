@@ -42,10 +42,15 @@ async function test(){
   q('.fwt-card[data-id=c]').click();check(opened.child==='c','navigation');
   q('.fwt-toggle').click();await wait();check(!q('.fwt-card[data-id=c]'),'fold');
   q('.fwt-toggle').click();live.set(new Map([['c',{completionFailed:true}]]));await wait();
-  check(q('.fwt-card[data-id=c][data-state=failed]'),'failed');
+  check(q('.fwt-eye.evn-standby')&&!q('.fwt-card,.fwt-count,.fwt-summary'),'failed child no longer active');
   live.set(new Map([['c',{completionUnread:true}]]));await wait();
-  check(q('.fwt-group').textContent.includes('1 已完成')&&!q('.fwt-card[data-id=c]')&&q('.evn-tag').textContent.includes('COMPLETE'),'archive');
-  q('.fwt-group').click();await wait();q('.fwt-card[data-id=c]').click();check(opened.child==='c','archive navigation');
+  check(!q('.fwt-canvas,.fwt-count,.evn-stream-on')&&q('.evn-standby .evn-greeting'),'completed child returns to standby');
+  const history=Object.fromEntries(Array.from({length:17},(_,i)=>['h'+i,{id:'h'+i,parentId:'a',origin:'subagent',running:false}]));
+  sessions.set({byId:{...original,...history}});live.set(new Map([['a',{running:true}]]));await wait();
+  check(q('.evn-solo .evn-eye')&&q('.evn-stream-on')&&!q('.fwt-canvas,.fwt-count,.fwt-summary'),'solo with history');
+  live.set(new Map([['h0',{pendingInteraction:{kind:'approval'}}]]));await wait();
+  check(q('.fwt-card[data-state=waiting]')&&q('.fwt-group').textContent.includes('16 已完成'),'pending child remains visible');
+  live.set(new Map());await wait();check(!q('.fwt-canvas,.fwt-count,.fwt-summary,.evn-stream-on')&&q('.evn-standby .evn-eye'),'idle with history');
   sessions.set({byId:{a:{id:'a'},b:{id:'b',retainedBy:{mainView:1}}}});await wait();check(!q('.fwt-card')&&q('.fwt-eye'),'switch');
   if(native){pane.render(h(slots[kind],{useTabInfo:()=>({tab:{visible:false}})}));await wait();pane.unmount()}
   else q('.fwt-head button').click();await wait();check(!q('.fwt-graph'),'closed');

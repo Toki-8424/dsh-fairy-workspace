@@ -15,7 +15,9 @@ function FairyTaskContent(){
     const target=id===state.active?id:state.sessionApi?.subagentAddress?.(id)??id
     state.nav.openSession(target)
   }
-  return h('div',{className:'fwt-body'},h(FairyTaskGraph,{key:state.active,rows,active:state.active,open}))
+  // Historical sessions stay in DSH. Only active collaboration opens the graph.
+  const collaborating=rows.some(row=>row.depth>0&&(row.status==='running'||row.status==='waiting'))
+  return h('div',{className:'fwt-body'},h(FairyTaskGraph,{key:state.active,rows:collaborating?rows:rows.slice(0,1),active:state.active,open}))
 }
 function FairyTaskTab({useTabInfo}){
   const {tab}=useTabInfo()
