@@ -40,6 +40,9 @@ async function test(){
   q('.fwt-toggle').click();await wait();check(!q('.fwt-card[data-id=c]'),'fold');
   q('.fwt-toggle').click();live.set(new Map([['c',{completionFailed:true}]]));await wait();
   check(q('.fwt-card[data-id=c][data-state=failed]'),'failed');
+  live.set(new Map([['c',{completionUnread:true}]]));await wait();
+  check(q('.fwt-group').textContent.includes('1 已完成')&&!q('.fwt-card[data-id=c]')&&q('.evn-tag').textContent.includes('COMPLETE'),'archive');
+  q('.fwt-group').click();await wait();q('.fwt-card[data-id=c]').click();check(opened.child==='c','archive navigation');
   sessions.set({byId:{a:{id:'a'},b:{id:'b',retainedBy:{mainView:1}}}});await wait();check(!q('.fwt-card')&&q('.fwt-eye'),'switch');
   if(native){pane.render(h(slots[kind],{useTabInfo:()=>({tab:{visible:false}})}));await wait();pane.unmount()}
   else q('.fwt-head button').click();await wait();check(!q('.fwt-graph'),'closed');

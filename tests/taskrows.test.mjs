@@ -32,6 +32,7 @@ test('pending and running take priority over reminders, retained historical chil
   const statuses = new Map([['m',{pendingInteraction:{kind:'question'}}],['a',{running:true,completionFailed:true}],
     ['b',{completionUnread:true,completionFailed:true}],['c',{completionUnread:true}],['d',{running:false}]])
   assert.deepEqual(rows('m',sessions,statuses).map(r=>r.status),['waiting','running','failed','done','idle','idle','running'])
+  assert.deepEqual(rows('m',{m:{running:false},a:{...child('m'),running:false}}).map(r=>r.status),['done','done'])
 })
 
 test('incomplete and cyclic ancestry falls back to the selected session once',()=>{

@@ -31,11 +31,11 @@ function fairyTaskRows(active, byId, statuses) {
     if (visited.has(id)) continue
     visited.add(id)
     const s = get(id), live = statuses?.get(id)
-    // A retained or historical child alone gives no evidence of execution or success.
+    // Follow the original graph for stopped agents. Missing run information stays idle.
     const status = live?.pendingInteraction ? 'waiting'
       : (live?.running ?? s.running) ? 'running'
       : live?.completionFailed ? 'failed'
-      : live?.completionUnread ? 'done' : 'idle'
+      : live?.completionUnread || (children.has(root) && s.running===false) ? 'done' : 'idle'
     const title = s.title?.trim() || s.displayTitle?.trim() || (depth ? '子代理' : '主代理')
     rows.push({id, parentId, title, status, depth})
     const branch = children.get(id) || []
