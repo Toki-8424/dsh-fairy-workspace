@@ -1149,19 +1149,10 @@
             if (root.dataset.fz3Theme !== 'dark') root.dataset.fz3Theme = 'dark'
           }
           apply()
-          let timer = null
-          const soon = () => {
-            if (timer) return
-            timer = setTimeout(() => {
-              timer = null
-              apply()
-            }, 260)
-          }
-          const observer = new MutationObserver(soon)
-          observer.observe(root, { attributes: true, attributeFilter: ['style', 'class', 'data-theme', 'data-color-scheme', 'data-fz3-theme'] })
+          const observer = new MutationObserver(apply)
+          observer.observe(root, { attributes: true, attributeFilter: ['data-fz3-theme'] })
           if (ctx && typeof ctx.effect === 'function') {
             ctx.effect(() => () => {
-              if (timer) clearTimeout(timer)
               observer.disconnect()
               if (previousTheme == null) delete root.dataset.fz3Theme
               else root.dataset.fz3Theme = previousTheme

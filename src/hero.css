@@ -11,6 +11,15 @@
 .evn-hero .evn-sky{position:absolute;inset:clamp(38px,6cqh,48px) 0 0;overflow:hidden;background:radial-gradient(ellipse 60% 85% at 50% 49%,#3267dcaa,#142e6680 55%,transparent),linear-gradient(165deg,#04091b,#0c1c42 58%,#10112c)}
 .evn-hero .evn-sky:before{content:'';position:absolute;inset:0;background:radial-gradient(#87c7ff30 .65px,transparent 1px) 0 0/18px 18px}
 .evn-hero .evn-dust{position:absolute;inset:0;width:100%;height:100%;animation:evnTwinkle 6s ease-in-out infinite alternate}
+.evn-dust use{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .evn-standby:not(.evn-solo)>.evn-hero:not(.evn-busy) .evn-dust{
+    overflow:visible;animation:evnFall 108s linear infinite,evnGlow 6s ease-in-out infinite alternate;
+    & use{display:inline}
+  }
+}
+@keyframes evnFall{to{transform:translateY(100%)}}
+@keyframes evnGlow{from{opacity:.42}to{opacity:.94}}
 .evn-hero .evn-feed{position:absolute;inset:0 auto 0 0;width:43%;font:10px/18px Menlo,monospace;white-space:pre;color:#76bfff;opacity:.54;overflow:hidden;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 53%,transparent);mask-composite:intersect}
 .evn-hero .evn-feed div{padding-inline:14px;animation:evnScroll 21s linear infinite;animation-play-state:paused}
 .evn-hero .evn-right{left:auto;right:0;text-align:right;color:#abaeff;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent),linear-gradient(-90deg,transparent,#000 18%,#000 53%,transparent)}

@@ -12,6 +12,15 @@ n.style.whiteSpace='pre-wrap';n.style.textAlign='center'
 setTimeout(()=>{
  const g=document.querySelector('.evn-greeting'),r=g.getBoundingClientRect();assert(r.bottom<=innerHeight&&r.right<=innerWidth,'bounds');assert(document.querySelectorAll('.evn-eye').length===1&&!document.querySelector('.evn-stream-on'),'scope');
  const ring=n.querySelector('.evn-scope'),eyeSvg=n.querySelector('.evn-eye svg'),anatomy=n.querySelector('[id$="-eye-anatomy"]')
+ const dust=n.querySelector('.evn-dust'),tile=dust.querySelector('use'),fall=()=>dust.getAnimations().find(a=>a.animationName==='evnFall')
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){assert(!dust.getAnimations().length&&getComputedStyle(tile).display==='none','reduced motion');stop();out.textContent='REDUCED';return}
+ const drift=fall();assert(drift&&getComputedStyle(tile).display!=='none','idle stars')
+ const hero=n.querySelector('.evn-hero');hero.classList.add('evn-rest');assert(getComputedStyle(dust).animationPlayState==='paused','paused');hero.classList.remove('evn-rest')
+ drift.pause();drift.currentTime=0
+ const start=dust.getBoundingClientRect(),duration=drift.effect.getTiming().duration
+ drift.currentTime=duration/2
+ assert(Math.abs(dust.getBoundingClientRect().top-start.top-start.height/2)<.5,'downward')
+ assert(Math.abs(tile.getBoundingClientRect().top+start.height-dust.firstElementChild.getBoundingClientRect().top)<.5,'seamless tile')
  for(const t of [0,4000,5117,5270]){
   for(const a of n.getAnimations({subtree:true})){a.pause();a.currentTime=t}
   const c=new DOMPoint(0,0).matrixTransform(ring.getScreenCTM()),p=new DOMPoint(80,80).matrixTransform(eyeSvg.getScreenCTM()),b=new DOMPoint(80,80).matrixTransform(anatomy.getScreenCTM())
@@ -20,9 +29,11 @@ setTimeout(()=>{
   assert(g.querySelector('strong').textContent==='我在。','default greeting')
   updateProfile({owner:'测试'});assert(g.querySelector('strong').textContent==='测试，我在。','personal greeting');updateProfile({})
  evnSessionState('A',true);assert(n.querySelector('.evn-stream-on')&&g.getAttribute('aria-hidden')==='true','work')
+ assert(!fall()&&getComputedStyle(tile).display==='none','original working stars')
  const pupil=n.querySelector('[id$="-pupil"]'),gaze=pupil.getAnimations().find(a=>a.animationName==='evn-look');assert(gaze,'animation');gaze.pause()
  for(const [ms,sign] of [[1100,-1],[4000,1]]){gaze.currentTime=ms;assert(new DOMMatrix(getComputedStyle(pupil).transform).e*sign>11,'gaze')}
  evnSessionState('B',false);assert(!n.querySelector('.evn-stream-on')&&!n.classList.contains('evn-solo'),'switch')
+ assert(fall(),'resume falling')
  evnSessionState('A',true)
  main.innerHTML='<div data-kind="error" class="U62vHa_noticePage">失败</div>'
   setTimeout(()=>{assert(!n.querySelector('.evn-eye')&&!main.querySelector('.evn-eye'),'cleanup');main.innerHTML='<div class="U62vHa_noticePage" data-kind="empty">No subagents</div>';setTimeout(()=>{assert(main.querySelector('.evn-stream-on'),'resume');evnSessionState('A',false);assert(main.querySelector('.evn-greeting strong').textContent==='I’m here.','english');stop();assert(main.textContent==='No subagents'&&!evnListeners.size,'restore');if(!out.textContent)out.textContent='PASS'},30)},30)
@@ -35,3 +46,6 @@ with tempfile.TemporaryDirectory() as tmp:
   result=subprocess.run(args+['--dump-dom',p.as_uri()],capture_output=True,text=True,check=True,timeout=25)
   assert '<output>PASS</output>' in result.stdout,result.stdout.split('<output>')[1][:100]
   print('PASS',w,h)
+ result=subprocess.run(args+['--force-prefers-reduced-motion','--dump-dom',p.as_uri()],capture_output=True,text=True,check=True,timeout=25)
+ assert '<output>REDUCED</output>' in result.stdout,result.stdout.split('<output>')[1][:100]
+ print('PASS reduced motion')

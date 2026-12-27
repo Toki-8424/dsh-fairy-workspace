@@ -1,8 +1,9 @@
 # 维护与验收
 
-从源码仓库根目录操作。运行时只用 Node 内置模块和 DSH 提供的客户端服务。构建使用 Node 22，无需联网安装依赖。
+从源码仓库根目录操作。运行时只用 Node 内置模块和 DSH 提供的客户端服务。构建使用 Node 22，首次构建前用 npm 安装指定版本的 esbuild。发行包已包含构建产物。
 
 ```sh
+npm install --ignore-scripts
 npm run build
 npm test
 python3 tests/browser-test.py

@@ -14,7 +14,7 @@
         rings += '<circle cx="0" cy="0" r="'+r+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
       }
       el.innerHTML = '<div class="evn-head"><div><em></em>任务网络 <small>// H.D.D Ⅲ</small></div><span role="status"></span><button type="button" aria-expanded="true" aria-controls="'+uid+'sky" aria-label="折叠眼徽"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10L8 5L13 10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>' +
-        '<div id="'+uid+'sky" class="evn-sky" aria-hidden="true"><svg class="evn-dust" viewBox="0 0 480 214" preserveAspectRatio="none" fill="#99ddff">'+dust+'</svg>' +
+        '<div id="'+uid+'sky" class="evn-sky" aria-hidden="true"><svg class="evn-dust" viewBox="0 0 480 214" preserveAspectRatio="none" fill="#99ddff"><g id="'+uid+'dust">'+dust+'</g><use href="#'+uid+'dust" y="-100%"/></svg>' +
         '<div class="evn-feed"><div></div></div><div class="evn-feed evn-right"><div></div></div>' +
         '<svg class="evn-scope" viewBox="-107 -103 214 214" fill="none"><g>'+rings+'</g><path stroke="#77edff" d="M-135 0H-65 M0 65V111"/><path stroke="#b993ff" d="M65 0H135"/><g fill="#bcf6ff">'+[-121,-98,-74,74,98,121].map(x=>'<circle cx="'+x+'" r="2"/>').join('')+'</g><circle class="evn-return" r="70" stroke="#b7ffff" stroke-width="2"/></svg>' +
         '<div class="evn-eye">'+eye+'</div><div class="evn-tag"> · ONLINE</div></div>'
