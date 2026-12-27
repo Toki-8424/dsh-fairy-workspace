@@ -1,8 +1,8 @@
 # 绝区零——Fairy——DSH皮肤 · 发布指南
 
-维护者 Toki · DSH 包 `dsh-fairy-workspace` · 目标版本 `1.0.0`
+维护者 Toki · DSH 包 `dsh-fairy-workspace` · 目标版本 `1.2.0`
 
-以下为发布准备。文中的 `OWNER` 代表实际 GitHub 账号或组织，请在提交前替换。维护者署名不能用于推断账号。DSH 和 Magpie 使用不同的插件入口，两个包分开发布。
+以下为发布准备。DSH 和 Magpie 使用不同的插件入口，两个包分开发布。
 
 ## 1. 本地验收
 
@@ -13,26 +13,26 @@
 
 ## 2. GitHub 版本
 
-经维护者批准后，建立独立仓库并核对仓库实际地址。按 [GitHub 发布说明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)从验收提交创建 `v1.0.0` 草稿，附 `dsh-fairy-workspace-1.0.0.tgz`、SHA-256 校验值、兼容范围、安装方式、功能限制和回退说明。公开后以访客身份复核附件可下载、校验值一致，在测试配置用该附件安装。
+经维护者批准后，建立独立仓库并核对仓库实际地址。按 [GitHub 发布说明](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)从验收提交创建 `v1.2.0` 草稿，附 `dsh-fairy-workspace-1.2.0.tgz`、SHA-256 校验值、兼容范围、安装方式、功能限制和回退说明。公开后以访客身份复核附件可下载、校验值一致，在测试配置用该附件安装。
 
 ```sh
-dsh plugin --profile <测试配置名> add https://github.com/OWNER/dsh-fairy-workspace/releases/download/v1.0.0/dsh-fairy-workspace-1.0.0.tgz
+dsh plugin --profile <测试配置名> add https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.2.0/dsh-fairy-workspace-1.2.0.tgz
 ```
 
-命令里的配置名和 `OWNER` 均须替换。此路径无需 npm 发布。仅在 npm 确实存在该版本并验证可安装后，才提供按 npm 包名安装的指引。
+请按实际情况替换测试配置名。此路径无需 npm 发布。仅在 npm 确实存在该版本并验证可安装后，才提供按 npm 包名安装的指引。
 
 ## 3. DSH 社区插件市场
 
-[dshmarket 的收录说明](https://github.com/dsh-market/dsh-market/blob/main/README.zh.md)指向 [awesome-dsh-plugin 投稿指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)。向目录仓库提交 PR，仅新增 `data/plugins/OWNER__dsh-fairy-workspace.yml`。不要修改自动生成的 README。公开仓库根目录必须有 `package.json` 和有效的 `dsh.bundle` 声明，仅有 `dsh.client` 不足以安装。
+[dshmarket 的收录说明](https://github.com/dsh-market/dsh-market/blob/main/README.zh.md)指向 [awesome-dsh-plugin 投稿指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)。向目录仓库提交 PR，仅新增 `data/plugins/Toki-8424__dsh-fairy-workspace.yml`。不要修改自动生成的 README。公开仓库根目录必须有 `package.json` 和有效的 `dsh.bundle` 声明，仅有 `dsh.client` 不足以安装。
 
 ```yaml
-url: https://github.com/OWNER/dsh-fairy-workspace
-name: OWNER/dsh-fairy-workspace
+url: https://github.com/Toki-8424/dsh-fairy-workspace
+name: Toki-8424/dsh-fairy-workspace
 category: theme
 description:
   en: 'An unofficial Fairy-inspired DSH theme with session tabs, a live agent graph and optional Magpie quota display.'
   zh: '以《绝区零》Fairy 为灵感的非官方双主题皮肤，提供会话标签、任务网络和可选的 Magpie 额度显示。'
-tarball: https://github.com/OWNER/dsh-fairy-workspace/releases/download/v1.0.0/dsh-fairy-workspace-1.0.0.tgz
+tarball: https://github.com/Toki-8424/dsh-fairy-workspace/releases/download/v1.2.0/dsh-fairy-workspace-1.2.0.tgz
 ```
 
 `description.en` 用单行英文，以句号结尾。`tarball` 适用于需要预构建的插件，若可直接安装源码，可省略。可选 `icon` 只接受 GitHub 托管的 PNG、JPG、JPEG 或 WebP 位图。省略时市场使用仓库所有者头像。提交的 YAML 中不放注释。按目录指南可在目录仓库运行 `npm ci && node scripts/generate-readme.mjs` 预检。合并后实测市场搜索、安装和版本，记录实际条目地址。版本升级时复核固定的附件链接。

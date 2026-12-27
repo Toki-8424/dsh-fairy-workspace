@@ -13,11 +13,11 @@ function evaWorkspaceModel(ws, sessions, statuses, visits = {}) {
   for (const r of Object.values(rows)) {
     if (child(r) || archived.has(r.id) || (r.blank && r !== current)) continue
     const owner = owners.get(r.id), state = statuses.get(r.id)
-    const waiting = ['approval','question','plan-review'].includes(state?.pendingInteraction?.kind)
+    const waiting = Boolean(state?.pendingInteraction?.kind)
     const status = waiting ? 'waiting' : (state?.running ?? r.running) ? 'running'
       : state?.completionUnread && !state.completionFailed ? 'done' : 'idle'
     items.push({id:r.id, title:r.blank ? '新会话' : r.title?.trim() || '未命名会话',
-      wid:owner?.workspaceId ?? '', workspace:owner?.title?.trim() || owner?.path?.split('/').filter(Boolean).pop() || '未分组',
+      wid:owner?.workspaceId ?? '', workspace:owner?.title?.trim() || owner?.path?.split(/[\\/]/).filter(Boolean).pop() || '未分组',
       time:Math.max(r.updatedAt || 0, visits[r.id] || 0), status})
   }
   return {active:current?.id, items:items.sort((a,b) => b.time-a.time)}

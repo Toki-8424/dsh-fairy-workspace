@@ -26,11 +26,9 @@
 .evt-bar .evt-all{font-size:13px;padding:0 8px;gap:8px;height:32px}
 .evt-status{display:inline-grid;place-items:center;width:12px;height:12px;flex:none;box-sizing:border-box;line-height:1}
 .evt-waiting{border-radius:50%;background:#ffcf83;color:#282017;font:bold 11px/12px Arial}
-.evt-running{border-radius:50%;border:2px solid #465576;border-top-color:#90c1ff;border-right-color:#90c1ff;animation:evt-spin 1s linear infinite}
+.evt-picker .evt-running{background:#86d2ff;border-radius:50%;width:8px;height:8px;margin-inline:2px}
 .evt-done{color:#75e1c2;font:bold 14px/12px Arial}
 .evt-idle{border:1px solid #aaaabc;border-radius:50%;width:10px;height:10px}
-@keyframes evt-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.evt-running{animation:none}}
 .evt-menu{position:fixed;inset:auto;z-index:9999;margin:0;padding:6px;max-height:calc(100dvh - 24px);overflow:auto;border-radius:12px;border:1px solid #414151;background:#20202b;color:#ececf4;box-shadow:0 10px 32px #0007;font:14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
 .evt-colors{padding:6px 5px 10px;gap:8px;border-bottom:1px solid #393945;margin-bottom:4px}
 .evt-bar .evt-swatch{width:22px;height:22px;border-radius:50%;color:#11111a;font-weight:bold}
@@ -38,3 +36,49 @@
 .evt-bar .evt-action{padding:7px 10px;justify-content:flex-start;width:100%}
 .evt-bar .evt-action:disabled{opacity:.4;cursor:default;background:none}
 .evt-bar .evt-action:last-child{color:#ffaaaa}
+.evt-bar .evt-strip{gap:10px}
+.evt-strip>.evt-group+.evt-group{border-left:1px solid #ffffff17;padding-left:10px}
+html.eva-fusion .evt-bar .evt-label,.evt-bar .evt-strip .evt-label{background:color-mix(in srgb,var(--evt-color) 9%,transparent)!important;color:var(--evt-color)!important;gap:6px;position:relative}
+.evt-label:before{content:'';width:6px;height:6px;border-radius:100%;background:currentColor;flex:none}
+.evt-bar .evt-all{margin-left:auto}
+.evt-bar .evt-all[aria-expanded=true]{background:#d4ef5512;color:#dcf944!important}
+.evt-bar .evt-group .evt-active .evt-open{color:#dcf944}
+html.eva-fusion .evt-strip .evt-tab.evt-active:after{display:none}
+.evt-strip .evt-open{position:relative;min-width:0}
+.evt-active>.evt-open:after,.evt-tab[data-state=running]>.evt-open:after,.evt-tab[data-state=waiting]>.evt-open:after,.evt-label[data-state]:after{
+  content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);
+  background:linear-gradient(90deg,transparent,#dafa56ad,transparent)
+}
+.evt-strip .evt-label[data-state]:after{bottom:-5px}
+.evt-tab[data-state=running]>.evt-open:after,.evt-label[data-state=running]:after{
+  background:linear-gradient(90deg,#daf54536 23%,#daf5455c 36%,#daf545e8 49%,#b8ed8e 52%,#76c9ef 56%,#bbeb82a8 60%,#daf54536 74%) 50% 0/200% 100% no-repeat;
+  animation:evt-flow 3.84s ease-in-out infinite
+}
+@keyframes evt-flow{0%,100%{background-position:62% 0}50%{background-position:38% 0}}
+.evt-tab[data-state=waiting]>.evt-open:after,.evt-label[data-state=waiting]:after{background:#ffbf73;animation:evt-attention 3s ease-in-out infinite alternate}
+@keyframes evt-attention{from{opacity:.6}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.evt-strip .evt-tab[data-state]>.evt-open:after,.evt-strip .evt-label[data-state]:after{animation:none}}
+.evt-picker{position:fixed;inset:auto;z-index:10000;margin:0;box-sizing:border-box;width:min(370px,calc(100vw - 8px));overflow:auto;flex-direction:column;padding:12px;border:1px solid #ffffff20;border-radius:14px;color:#dedee2;background:linear-gradient(125deg,#1b1b1e,#121214 56%);box-shadow:0 18px 60px #000b;font:13px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+.evt-picker:popover-open{display:flex}
+html[data-eva-palette=blue] .evt-picker{background:linear-gradient(125deg,#182535,#0c1522 65%);border-color:#82c5ff42}
+.evt-picker input{border:1px solid #ffffff16;background:#09090b88;border-radius:8px;color:inherit;font:inherit;padding:7px 10px;min-width:0;outline:none}
+.evt-picker input:focus{border-color:#ccdf7355}
+.evt-filters,.evt-summary{display:flex;align-items:center;justify-content:space-between}
+.evt-filters{border-bottom:1px solid #ffffff12;margin:5px 0;flex-wrap:wrap}
+.evt-bar .evt-filter{padding:9px 3px;gap:4px;color:#a6a6ae;font-size:12px;position:relative}
+.evt-filter small{color:#8dd4f8;font:11px Menlo,monospace}
+.evt-filter[data-scope=waiting] small{color:#f6bd75}
+.evt-bar .evt-filter[aria-pressed=true]{color:#daf454;font-weight:600}
+.evt-filter[aria-pressed=true]:after{content:'';position:absolute;left:10%;right:10%;height:2px;bottom:-1px;background:currentColor}
+.evt-list{min-height:50px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff25 transparent}
+.evt-picker .evt-list button{width:100%;justify-content:flex-start;padding:7px 9px;gap:9px}
+.evt-list .evt-heading{font-weight:600}
+.evt-heading svg{flex:none}
+.evt-heading[aria-expanded=false] .evt-chevron{transform:rotate(-45deg)}
+.evt-list small{font-size:11px;line-height:1.2;font-weight:400;color:#9999a1;margin-left:auto}
+.evt-picker .evt-list :is(.evt-result,.evt-create){padding-left:37px;position:relative;font-size:12px;color:#c9c9d0}
+.evt-list .evt-result:before{content:'';position:absolute;left:23px;top:0;bottom:0;width:1px;background:#ffffff12}
+.evt-picker .evt-list .evt-result[aria-current=true]{color:#daf454;background:#daf4540c}
+.evt-summary,.evt-empty{color:#92929c;font-size:11px;padding:9px 7px 0;margin-top:6px;border-top:1px solid #ffffff12}
+.evt-empty{text-align:center;border:0}

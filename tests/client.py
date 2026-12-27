@@ -9,8 +9,19 @@ const out=document.querySelector('output');window.onerror=(m,s,l)=>out.textConte
 </script>'''+''.join('<script src="'+file.as_uri()+'"></script>' for file in [modules/'react/umd/react.production.min.js',modules/'react-dom/umd/react-dom.production.min.js',root/'client.js'])+'''<script>
 const h=React.createElement,q=s=>document.querySelector(s),wait=()=>new Promise(done=>setTimeout(done,80)),check=(ok,msg)=>{if(!ok)throw Error(msg)};
 async function test(){
- const clean=[],slots={};plugin.apply({effect(fn){clean.push(fn())},slots:{inject(k,f){f()},register(spec,C){slots[spec.id]=C}}});
- const view=ReactDOM.createRoot(q('#test'));view.render(h('div',null,h(slots['fairy-workspace-skin']),h(slots['fairy-workspace-brandname']),h(slots['fairy-workspace-settings'],{})));await wait();
+ const clean=[],slots={},source=value=>{
+   const listeners=new Set();return {getSnapshot:()=>value,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},set(next){value=next;listeners.forEach(fn=>fn())}}
+ };
+ const live=source(new Map([['a',{running:true}],['b',{pendingInteraction:{kind:'approval'}}]]));
+ const services={workspaces:{list:source({items:[{workspaceId:'x',title:'网站',sessionIds:['a']},{workspaceId:'y',title:'笔记',sessionIds:['b']}],archivedSessionIds:[]})},
+   sessions:{list:source({byId:{a:{id:'a',title:'审核',retainedBy:{mainView:1}},b:{id:'b',title:'整理'}}})},'uiSession.sessionStatus':live,uiWorkspace:{}};
+ localStorage.setItem('eva.openSessions.v1',JSON.stringify(['a','b']));
+ document.body.insertAdjacentHTML('afterbegin','<header><div data-conversation-header-leading></div></header><aside data-sidebar-scrollport></aside>');
+ plugin.apply({get:k=>services[k],effect(fn){clean.push(fn())},slots:{inject(k,f){f()},register(spec,C){slots[spec.id]=C}}});
+ const view=ReactDOM.createRoot(q('#test'));view.render(h('div',null,h(slots['fairy-workspace-tabs']),h(slots['fairy-workspace-skin']),h(slots['fairy-workspace-brandname']),h(slots['fairy-workspace-settings'],{})));await wait();
+ check(document.querySelectorAll('.evt-group').length===2 && q('.evt-tab[data-state=waiting]') && q('.evt-tab[data-state=running]'),'workspace bridge');
+ live.set(new Map([['a',{pendingInteraction:{kind:'question'}}]]));await wait();
+ check(q('.evt-tab[data-state=waiting] [aria-current=true]')&&!q('.evt-tab[data-state=running]'),'session status transition');
  check(q('.fw-start-mark')&&!q('video'),'media fallback');
  check(q('.fz3-brandname b').textContent==='Fairy','default');[...document.querySelectorAll('button')].find(b=>b.textContent==='外观').click();await wait();
  const inputs=document.querySelectorAll('.fw-pair input'),set=(i,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(inputs[i],v);inputs[i].dispatchEvent(new Event('input',{bubbles:true}))};

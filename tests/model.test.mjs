@@ -24,3 +24,9 @@ test('active new session, no background blank or side session',()=>{
   const {items}=ctx.evaWorkspaceModel(ws,{byId:{blank:{id:'blank',blank:true,retainedBy:{mainView:1}}}},new Map())
   assert.equal(items[0].title,'新会话')
 })
+test('workspace names on Windows and new pending interaction kinds',()=>{
+  const w={...ws,items:[{workspaceId:'x',path:'C:\\work\\文档\\',sessionIds:['b']}]}
+  const {items}=ctx.evaWorkspaceModel(w,{byId},new Map([['b',{running:true,pendingInteraction:{kind:'confirm'}}]]))
+  const b=items.find(row=>row.id==='b')
+  assert.equal(b.workspace,'文档');assert.equal(b.status,'waiting')
+})

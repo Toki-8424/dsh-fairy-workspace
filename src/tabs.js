@@ -1,4 +1,5 @@
-function EvaTabs({items, active, open, start, search, ids, setIds, reveal}) {
+function EvaTabs({items, active, open, start, workspaces, ids, setIds, reveal}) {
+  const [browse, setBrowse] = React.useState(null);
   const [drop, setDrop] = React.useState(null);
   const storageKey = 'eva.workspace.tabs.v1';
   const colors = ['#def544','#95bfff','#d5afff','#76e3c8','#ffbf83','#f99ec6'];
@@ -101,7 +102,7 @@ function EvaTabs({items, active, open, start, search, ids, setIds, reveal}) {
     type:'button', className:'evt-'+cls, title:label, 'aria-label':label, onClick:action, ...extra
   }, ...children);
   const arrow = h('span', {className:'evt-chevron', 'aria-hidden':true});
-  const status = {waiting:'等我回复', running:'执行中', done:'已完成', idle:'空闲'};
+  const status = {waiting:'等待确认', running:'正在活跃', done:'已完成', idle:'空闲'};
   function group(wid, index) {
     const list = grouped.get(wid), name = list[0].workspace || '工作区';
     const {folded, color, pinned:pin} = pref(wid);
@@ -134,6 +135,7 @@ function EvaTabs({items, active, open, start, search, ids, setIds, reveal}) {
     }, button('label', name+' · '+list.length+' 个标签，点击'+(folded?'展开':'折叠')+'，右键设置，拖动或 Alt + 左右键移动',
       () => change(wid,{folded:!folded}), {
         'aria-expanded':!folded, 'aria-current':folded && current?.wid === wid || undefined,
+        'data-state':folded ? (list.some(i=>i.status==='waiting') ? 'waiting' : list.some(i=>i.status==='running') ? 'running' : undefined) : undefined,
         draggable:true, onKeyDown:reorder,
         onDragStart:e => {
           dragging.current = wid;
@@ -143,12 +145,11 @@ function EvaTabs({items, active, open, start, search, ids, setIds, reveal}) {
       }, pin && h('span',{'aria-label':'已固定'},'◆'), h('span',{className:'evt-text'},name), folded && list.length, arrow),
     !folded && list.map((item,i) => {
       const title = item.title || '新会话', isCurrent = active === item.id;
-      return h('div',{key:item.id, className:'evt-tab'+(isCurrent?' evt-active':'')},
+      return h('div',{key:item.id, className:'evt-tab'+(isCurrent?' evt-active':''),'data-state':item.status},
         button('open',title+' · '+status[item.status],() => open(item.id),{
           'aria-current':isCurrent || undefined,
           onKeyDown:e => { if (e.key === 'Delete') { e.preventDefault(); close([item.id]); } }
-        }, h('span',{className:'evt-status evt-'+item.status,'aria-hidden':true},
-          item.status==='waiting'?'!':item.status==='done'?'✓':null), h('span',{className:'evt-text'},title)),
+        }, h('span',{className:'evt-text'},title)),
         button('close','关闭 '+title,() => close([item.id]),{},'×'));
     }));
   }
@@ -170,6 +171,108 @@ function EvaTabs({items, active, open, start, search, ids, setIds, reveal}) {
   return h('nav',{className:'evt-bar','aria-label':'会话标签'},
     h('div',{className:'evt-strip',ref:strip},order.map(group)),
     button('plus','新建会话',() => start(current?.wid),{},'+'),
-    count > 1 && button('all','查看全部 '+count+' 个标签',() => search(),{},'全部 ',count,arrow),
+    button('all','全部工作区，已打开 '+count+' 个标签',e => setBrowse(browse ? null : e.currentTarget),
+      {'aria-expanded':!!browse,'aria-haspopup':'dialog'},'全部 ',count,arrow),
+    browse && h(EvaTabPicker,{anchor:browse,items,active,current,open,start,workspaces,grouped,order,
+      colors,pref,status,button,arrow,dismiss:()=>setBrowse(null)}),
     selected && settings());
+}
+
+// Only build the full workspace tree while the picker is open. The strip tracks open tabs only.
+function EvaTabPicker({anchor,items,active,current,open,start,workspaces=[],grouped,order,
+  colors,pref,status,button,arrow,dismiss}) {
+  const ref = React.useRef(null);
+  const [scope, setScope] = React.useState('all');
+  const [query, setQuery] = React.useState('');
+  const [folds, setFolds] = React.useState(new Map());
+  const term = query.trim().toLowerCase();
+  const groups = React.useMemo(() => {
+    const map = new Map();
+    function add(wid, name) {
+      if (!map.has(wid)) map.set(wid, {wid,name,rows:[]});
+      return map.get(wid);
+    }
+    for (const w of workspaces) add(w.workspaceId, w.title?.trim() || w.path?.split(/[\\/]/).filter(Boolean).pop() || '未分组');
+    for (const item of items) add(item.wid, item.workspace).rows.push(item);
+    return map;
+  },[workspaces,items]);
+  const filters = [['all','所有工作区'],['opened','当前工作区']];
+  for (const key of ['running','waiting']) {
+    const count = items.filter(item => item.status === key).length;
+    if (count) filters.push([key,status[key],count]);
+  }
+  const mode = filters.some(([k])=>k===scope) ? scope : 'all';
+  React.useEffect(()=>{ if (mode !== scope) setScope(mode); },[mode,scope]);
+  React.useLayoutEffect(()=>{
+    const box = ref.current;
+    box.showPopover?.();
+    const position = () => {
+      const r = anchor.getBoundingClientRect();
+      const top = Math.max(4, r.bottom + 8);
+      box.style.top = top+'px';
+      box.style.maxHeight = `calc(100dvh - ${top+8}px)`;
+      box.style.left = Math.max(4,Math.min(r.right,innerWidth-4)-box.offsetWidth)+'px';
+    };
+    position();
+    box.querySelector('input').focus({preventScroll:true});
+    const outside = e => {if (!box.contains(e.target) && !anchor.contains(e.target)) dismiss();};
+    document.addEventListener('pointerdown',outside,true);
+    document.addEventListener('focusin',outside,true);
+    window.addEventListener('resize',position);
+    const resize = new ResizeObserver(position);
+    resize.observe(anchor.closest('.evt-bar'));
+    return () => {
+      document.removeEventListener('pointerdown',outside,true);
+      document.removeEventListener('focusin',outside,true);
+      window.removeEventListener('resize',position);
+      resize.disconnect();
+    };
+  },[anchor]);
+  React.useLayoutEffect(()=>{ref.current.querySelector('.evt-list').scrollTop=0;},[mode,term]);
+  function keyboard(e) {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key==='Escape') {
+      e.preventDefault(); e.stopPropagation(); dismiss(); anchor.focus(); return;
+    }
+    const input = e.target.tagName==='INPUT';
+    if (e.key==='Enter' && input) {
+      e.preventDefault(); ref.current.querySelector('.evt-result, .evt-create')?.click(); return;
+    }
+    if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    const rows = [...ref.current.querySelectorAll('.evt-list button')];
+    const direction = e.key==='ArrowDown'?1:-1;
+    const index = rows.indexOf(e.target);
+    rows[index<0 ? (direction>0?0:rows.length-1) : (index+direction+rows.length)%rows.length]?.focus();
+  }
+  const listing = mode==='opened' ? order.map(wid=>groups.get(wid)) : [...groups.values()];
+  let total = 0;
+  const sections = listing.map(({wid,name,rows},i) => {
+    const matches = name.toLowerCase().includes(term);
+    const filtered = rows.filter(r=>(mode==='all'||mode==='opened'||r.status===mode) &&
+      (matches || r.title.toLowerCase().includes(term)));
+    if (!filtered.length && (!matches || mode!=='all')) return null;
+    total += filtered.length;
+    const key = JSON.stringify([mode,wid]);
+    const expanded = folds.get(key) ?? (!!term || mode!=='all' || wid===current?.wid);
+    const opened = grouped.get(wid)?.length;
+    const count = opened && !term && (mode==='all' || mode==='opened')
+      ? '已打开 '+opened : filtered.length;
+    return h('div',{className:'evt-section',key:wid,style:{'--evt-color':pref(wid).color || colors[i%colors.length]}},
+      button('heading',name,()=>setFolds(old=>new Map(old).set(key,!expanded)),{'aria-expanded':expanded},
+        arrow,h('svg',{width:15,height:15,viewBox:'0 0 24 24',fill:'none',stroke:'var(--evt-color)',strokeWidth:1.7,'aria-hidden':true},
+          h('path',{d:'M2 5h7l3 3h10v12H2z'})),h('span',{className:'evt-text'},name),h('small',null,count)),
+      expanded && !rows.length && button('create','新建会话',()=>{dismiss();start(wid);},{},'+ 新建会话'),
+      expanded && filtered.map(item=>button('result',item.title+' · '+status[item.status],()=>{dismiss();open(item.id);},
+        {key:item.id,'aria-current':item.id===active||undefined},
+        h('span',{className:'evt-status evt-'+item.status,'aria-hidden':true},item.status==='waiting'?'!':item.status==='done'?'✓':null),
+        h('span',{className:'evt-text'},item.title),h('small',null,item.id===active?'当前':status[item.status]))));
+  }).filter(Boolean);
+  return h('div',{ref,className:'evt-picker',role:'dialog','aria-label':'工作区和对话',popover:'manual',onKeyDown:keyboard},
+    h('input',{placeholder:'搜索工作区或对话','aria-label':'搜索工作区或对话',value:query,
+      onChange:e=>{setQuery(e.target.value);setFolds(new Map());}}),
+    h('div',{className:'evt-filters'},filters.map(([k,title,n])=>button('filter',title,()=>setScope(k),
+      {key:k,'data-scope':k,'aria-pressed':mode===k},title,n && h('small',null,n)))),
+    h('div',{className:'evt-list'},sections.length ? sections : h('div',{className:'evt-empty'},term?'没有匹配的对话':'暂无工作区')),
+    h('div',{className:'evt-summary'},sections.length+' 个工作区 · '+total+' 个对话',h('span',null,'↑ ↓ 选择　↵ 打开')));
 }

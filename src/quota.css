@@ -13,3 +13,9 @@
 .eva-quota code{background:none;padding:0;color:#d8d9d5;font:700 11px var(--fz3-mono)}
 .eva-quota .eq-bar{height:6px;margin:5px 1px;background:#373936;transform:skew(-17deg);mask:repeating-linear-gradient(90deg,black 0 4.2%,transparent 4.2% 5%)}
 .eva-quota .eq-bar div{background:var(--gauge);height:100%}
+.fz3-bill-seat .eva-quota .eq-head{flex:1 0 100%;min-width:0;flex-wrap:nowrap}
+.fz3-bill-seat .eva-quota .eq-head strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.eva-quota .eq-head small{flex-shrink:0}
+.eva-quota .eq-cards{width:100%;max-height:min(155px,24vh);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.eva-quota .eq-card+.eq-card{margin-top:6px;padding-top:6px;border-top:1px solid #8883}
+.fz3-bill-seat .eva-quota .eq-card .eq-window{margin:4px 1px 0}

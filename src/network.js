@@ -13,6 +13,7 @@ function evaLinkTargets(nodes, paths) {
 function evaNetwork(canvas) {
   const panel=canvas.parentElement, host=panel.parentElement
   const eye=makeEvaHero()
+  const caption=evnCompanion(eye,canvas.getAttribute('aria-label')==='Workflow graph')
   panel.classList.add('evn-panel'); canvas.classList.add('evn-canvas'); panel.prepend(eye)
   const space=evnSpace(panel,canvas,eye),releaseFit=evnResponsive(canvas)
   const flows=new Map(), svgNS='http://www.w3.org/2000/svg'
@@ -91,6 +92,7 @@ function evaNetwork(canvas) {
     const total=Number(host.querySelector('[class*="_jobsDrawerCount"]')?.textContent.match(/\d+/)?.[0]||0)
     const alone=!!root&&next.get(root)?.state==='running'&&!counts.children&&!cards.some(c=>c.className.includes('_nodeWorkflow'))
     panel.classList.toggle('evn-solo',alone)
+    caption.graph(root,next.get(root)?.state,counts.children)
     const signature=JSON.stringify([counts,signal,total,cards.length,completedGroups.size])
     if(signature!==last){eye.refresh({...counts,signal});space.update(counts,total);last=signature}
   }
@@ -110,14 +112,77 @@ function evaNetwork(canvas) {
   return ()=>{
     active=false;cancelAnimationFrame(frame);io.disconnect();mo.disconnect();document.removeEventListener('visibilitychange',visibility)
     for(const id of flows.keys())remove(id)
-    releaseFit();space.dispose();eye.remove();panel.classList.remove('evn-panel','evn-paused','evn-solo');canvas.classList.remove('evn-canvas')
+    caption.dispose();releaseFit();space.dispose();eye.remove();panel.classList.remove('evn-panel','evn-paused','evn-solo');canvas.classList.remove('evn-canvas')
     canvas.querySelectorAll('[data-evn-edge]').forEach(p=>delete p.dataset.evnEdge)
     canvas.querySelectorAll('[data-evn-violet]').forEach(c=>delete c.dataset.evnViolet)
   }
 }
 const evnListeners=new Set()
 let evnWorking=false
-function evnSessionState(id,running){
+// Keep only a small, in-memory selection per session. Reopening the graph or
+// returning from a pending confirmation should not reroll the current line.
+const evnPhrases={
+  simple:[['#，正在工作…','# is working…'],['# 正在处理任务…','# is on it…'],['# 正在分析…','# is analyzing…']],
+  gentle:[['@交给 # 吧…','@leave it to #…'],['@不用着急，# 在呢…','@take your time. # is here…'],['去喝口水吧，这里有 #…','Take a sip of water. # is on it…'],['# 陪你一步步来…','# is with you, step by step…']],
+  playful:[['# 的小脑袋正在高速运转…','# is thinking at warp speed…'],['嘘，# 正在集中精神…','Shh, # is focusing…'],['# 正在努力营业中…','# is hard at work…']]
+}
+evnPhrases.mixed=Object.values(evnPhrases).flat()
+const evnTasks=new Map()
+let evnCurrent=null,evnLastLine=null
+function evnTrack(id,status,turn){
+  let task=evnTasks.get(id)
+  const running=status==='running'||status==='waiting'
+  if(!task || (running && (!task.active || (turn!=null && task.turn!=null && turn!==task.turn)))){
+    task={id,prior:task?.line}
+  }
+  if(turn!=null)task.turn=turn
+  task.active=running
+  task.status=status
+  if(running && (!task.line || task.style!==identity.companionStyle)){
+    task.style=identity.companionStyle
+    const options=evnPhrases[task.style].filter(line=>line!==task.prior && line!==evnLastLine)
+    task.line=evnLastLine=options[Math.floor(Math.random()*options.length)]
+  }
+  evnTasks.delete(id);evnTasks.set(id,task)
+  if(evnTasks.size>64)evnTasks.delete(evnTasks.keys().next().value)
+  return task
+}
+function evnCompanion(hero,en){
+  const label=document.createElement('div'),text=document.createElement('span'),dots=document.createElement('span')
+  label.className='evn-companion';label.lang=en?'en':'zh';label.setAttribute('role','status')
+  dots.className='evn-ellipsis';label.append(text,dots);hero.append(label)
+  const standby=hero.querySelector('.evn-greeting')
+  let graphId,graphState,children=0
+  function render(){
+    const status=evnCurrent?.status || graphState
+    const template=status==='waiting'?['@# 在等你确认','@# needs your confirmation']:
+      status==='failed'?['# 遇到了问题，请查看任务详情','# hit a problem. Check the task details.']:
+      children>1?['# 正在协调大家的工作…','# is coordinating the team…']:
+      children && status!=='running'?['# 正在跟进子任务…','# is tracking the subtasks…']:
+      status==='running'?evnTrack(evnCurrent?.id??graphId,status).line:
+      status==='done'?['# 已完成任务','# finished the task']:null
+    const show=identity.companion && !!template
+    hero.classList.toggle('evn-has-companion',show)
+    label.hidden=!show
+    if(standby)standby.setAttribute('aria-hidden',String(show||evnWorking))
+    if(!show)return
+    const prefix=identity.owner?identity.owner+(en?', ':'，'):''
+    const line=template[en?1:0].replace(/[#@]/g,key=>key==='#'?identity.name:prefix)
+    if(label.title===line)return
+    label.title=line;text.textContent=line.replace(/…$/,'');dots.textContent=line.endsWith('…')?'…':''
+  }
+  evnListeners.add(render);profileListeners.add(render);render()
+  return {
+    graph(id,state,count){
+      graphId=id;graphState=state==='error'?'failed':state;children=count
+      if(!evnCurrent && id)evnTrack(id,graphState)
+      render()
+    },
+    dispose(){evnListeners.delete(render);profileListeners.delete(render)}
+  }
+}
+function evnSessionState(id,running,status,turn){
+  evnCurrent=id?evnTrack(id,status || (running?'running':'idle'),turn):null
   evnWorking=!!id&&running===true
   for(const update of evnListeners)update(evnWorking)
 }
@@ -140,14 +205,14 @@ function evaStandby(notice){
   const stream=evnStream(notice)
   const update=working=>{
     notice.classList.toggle('evn-solo',working)
-    greeting.setAttribute('aria-hidden',String(working))
     stream.update({running:working?1:0})
   }
   evnListeners.add(update);update(evnWorking)
+  const caption=evnCompanion(hero,english)
   const pause=()=>{const paused=!visible||document.hidden;hero.classList.toggle('evn-rest',paused);notice.classList.toggle('evn-paused',paused)}
   const io=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;pause()})
   io.observe(notice);document.addEventListener('visibilitychange',pause);pause()
-  return ()=>{evnListeners.delete(update);stream.dispose();io.disconnect();document.removeEventListener('visibilitychange',pause);hero.remove();notice.classList.remove('evn-standby','evn-paused','evn-solo')}
+  return ()=>{caption.dispose();evnListeners.delete(update);stream.dispose();io.disconnect();document.removeEventListener('visibilitychange',pause);hero.remove();notice.classList.remove('evn-standby','evn-paused','evn-solo')}
 }
 function installEvaNetwork() {
   const selector='[class*="_graphView"] > [role="group"]:is([aria-label="工作流图"],[aria-label="Workflow graph"])'
@@ -163,5 +228,5 @@ function installEvaNetwork() {
     if([...mounted.keys(),...idle.keys()].some(c=>!c.isConnected)||records.some(r=>idle.has(r.target)||Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(match)||n.querySelector(match)))))scan()
   })
   observer.observe(document.body,{subtree:true,childList:true});scan()
-  return ()=>{observer.disconnect();for(const dispose of [...mounted.values(),...idle.values()])dispose();mounted.clear();idle.clear()}
+  return ()=>{observer.disconnect();for(const dispose of [...mounted.values(),...idle.values()])dispose();mounted.clear();idle.clear();evnTasks.clear();evnCurrent=evnLastLine=null;evnWorking=false}
 }

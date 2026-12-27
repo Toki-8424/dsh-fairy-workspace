@@ -1,5 +1,5 @@
 // Adapted from SkyWingDN (c) 2026. SPDX-License-Identifier: LicenseRef-MITNC-1.0
-import { readQuota } from './lib/quota.js'
+import { readQuota, readModelQuota } from './lib/quota.js'
 import { media, serve } from './lib/storage.js'
 import { createVoice } from './lib/voice.js'
 
@@ -87,8 +87,11 @@ export function apply(ctx) {
   register('media',get,media)
   register('mood',get,mood)
   register('health',get,voice.check)
-  let pending
-  register('eva-quota',get,()=>pending ??= readQuota().finally(()=>{pending=undefined}))
+  register('eva-quota',get,req=>{
+    const params = new URL(req.url,'http://localhost').searchParams
+    if (!params.size) return readQuota() // 1.1 clients during a hot upgrade
+    return readModelQuota(params.get('provider'),params.get('model'))
+  })
   register('voice-home',['GET','POST'],async (req,status)=>{
     if (req.method==='GET') return voice.home()
     const input = await body(req)

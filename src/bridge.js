@@ -47,16 +47,20 @@ function EvaWorkspace({services}) {
     try {return Object.fromEntries(JSON.parse(localStorage.getItem(key+'.visits')))} catch {return {}}
   })
   const {active,items} = React.useMemo(() => evaWorkspaceModel(w,s,t,visits),[w,s,t,visits])
-  const soloRunning=items.some(item=>item.id===active&&item.status==='running')
+  const current=items.find(item=>item.id===active)
+  const live=t.get(active)
+  const activeStatus=current?.status==='idle' && live?.completionFailed ? 'failed' : current?.status || 'idle'
+  const soloRunning=activeStatus==='running'
+  const taskId=live?.turnId ?? s.byId[active]?.turnId ?? null
   const workers=React.useMemo(()=>evaWorkerCount(active,soloRunning,s.byId,t),[active,soloRunning,s,t])
   useLayoutEffect(()=>{
     evaSetWorkers(workers)
     return ()=>evaSetWorkers(0)
   },[workers,active])
   useLayoutEffect(()=>{
-    evnSessionState(active,soloRunning)
-    return ()=>evnSessionState(null,false)
-  },[active,soloRunning])
+    evnSessionState(active,soloRunning,activeStatus,taskId)
+  },[active,soloRunning,activeStatus,taskId])
+  useLayoutEffect(()=>()=>evnSessionState(null,false,'idle',null),[])
   const {top,side} = evaSeats()
   useLayoutEffect(() => {
     if (!active) return
@@ -80,7 +84,7 @@ function EvaWorkspace({services}) {
   const start = wid => nav.startSession(wid || undefined)
   const props = {items,active,ids:evaRememberTab(ids,active),setIds,open,start,reveal}
   return h(React.Fragment,null,
-    top && items.some(i => props.ids.includes(i.id)) && createPortal(h(EvaTabs,{...props,search:()=>setMode('opened')}),top),
+    top && createPortal(h(EvaTabs,{...props,workspaces:w.items}),top),
     side && createPortal(h(EvaRecent,{...props,search:()=>setMode('all')}),side),
     mode && h(EvaFinder,{...props,mode,close:()=>setMode(null)}))
 }

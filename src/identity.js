@@ -1,13 +1,15 @@
 // Display-only preferences. Never change the model, its instructions or chat text.
 const profileKey='fairy-workspace.display.v1'
 const magpieURL='https://usemagpie.ai/'
-const factoryProfile={name:'Fairy',owner:'',quota:true,recommend:true,tip:true}
+const companionStyles={mixed:'随机混合',simple:'简洁',gentle:'温柔',playful:'俏皮'}
+const factoryProfile={name:'Fairy',owner:'',quota:true,recommend:true,tip:true,companion:true,companionStyle:'mixed'}
 const profileListeners=new Set()
 function displayText(value){
   return typeof value==='string'?Array.from(value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim()).slice(0,20).join(''):''
 }
 function normalizeProfile(input){
-  return {name:displayText(input?.name)||'Fairy',owner:displayText(input?.owner),quota:input?.quota!==false,recommend:input?.recommend!==false,tip:input?.tip!==false}
+  return {name:displayText(input?.name)||'Fairy',owner:displayText(input?.owner),quota:input?.quota!==false,recommend:input?.recommend!==false,tip:input?.tip!==false,
+    companion:input?.companion!==false,companionStyle:Object.keys(companionStyles).includes(input?.companionStyle)?input.companionStyle:'mixed'}
 }
 function readProfile(){
   try{return normalizeProfile(JSON.parse(localStorage.getItem(profileKey))||factoryProfile)}catch{return normalizeProfile(factoryProfile)}
@@ -50,7 +52,11 @@ function ProfilePanel(){
     h('div',{className:'fw-pair'},h('button',{type:'button',className:'fz3-set-btn',onClick:()=>save({name,owner})},'保存称呼'),
     h('button',{type:'button',className:'fz3-set-linkbtn',onClick:()=>{setName('Fairy');setOwner('');save({name:'Fairy',owner:''})}},'恢复默认称呼'),h('span',{role:'status'},message)),
     check('quota','在左下角显示 Magpie 模型额度'),current.quota&&check('recommend','额度不可用时显示 Magpie 使用提示'),
-    h('div',{className:'fz3-set-desc'},'推荐搭配 ',h('a',{href:magpieURL,target:'_blank',rel:'noopener noreferrer'},'Magpie（官网与下载）'),' 使用。仅显示本机 Magpie 近期缓存中可确认的额度。其他功能无需安装 Magpie。'))
+    h('div',{className:'fz3-set-desc'},'推荐搭配 ',h('a',{href:magpieURL,target:'_blank',rel:'noopener noreferrer'},'Magpie（官网与下载）'),' 使用。仅显示本机 Magpie 可确认的额度。其他功能无需安装 Magpie。'),
+    h('div',{className:'fw-companion-controls'},check('companion','工作陪伴语'),current.companion&&h('label',null,'风格',
+      h('select',{value:current.companionStyle,onChange:e=>save({companionStyle:e.target.value})},
+        Object.entries(companionStyles).map(([value,label])=>h('option',{key:value,value},label))))),
+    h('div',{className:'fz3-set-desc'},'每次新任务在右侧眼徽下显示一句随机提示。文案保存在本地，不消耗模型额度。'))
 }
 function DisplayHint(){
   const prefs=useIdentity()

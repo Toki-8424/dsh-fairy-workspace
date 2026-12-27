@@ -38,3 +38,12 @@
 .evn-panel .evn-canvas[data-evn-fit=auto] [data-graph-controls]>button:last-child{color:#71e0ff!important;background:#173954!important}
 .evn-panel .evn-hero .evn-feed{opacity:.63}
 @container (width < 345px){.evn-panel .evn-hero .evn-feed{opacity:.4}}
+.evn-has-companion .evn-tag,.evn-has-companion .evn-greeting,.evn-companion[hidden],.evn-panel:not(.evn-solo) .evn-folded .evn-companion{display:none!important}
+.evn-companion{position:absolute;inset-inline:12px;bottom:3%;text-align:center;pointer-events:none;color:#c0edff;text-shadow:0 1px 3px #03152d,0 0 9px #53c7ff66;font:500 clamp(12px,3.4cqw,14px)/1.55 'PingFang SC',sans-serif;letter-spacing:.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evn-standby .evn-companion,.evn-solo .evn-companion{top:calc(46% + min(28cqw,21.5cqh,130px) + min(3cqh,20px));bottom:auto;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(14px,4cqw,18px)}
+.evn-solo .evn-companion{top:calc(50% + min(31cqw,22.5cqh,130px) + min(3cqh,20px))}
+.evn-panel:not(.evn-solo) .evn-has-companion .evn-sky{bottom:19px}
+@container (height < 350px){.evn-panel:not(.evn-solo) .evn-companion{display:none}.evn-solo .evn-companion,.evn-standby .evn-companion{white-space:nowrap}}
+@container (height < 108px){.evn-companion{display:none}}
+@media(prefers-reduced-motion:no-preference){.evn-ellipsis:not(:empty){animation:evn-companion-breathe 1.65s ease-in-out alternate infinite}.evn-paused .evn-ellipsis{animation-play-state:paused!important}}
+@keyframes evn-companion-breathe{to{opacity:.4}}

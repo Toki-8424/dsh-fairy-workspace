@@ -10,6 +10,9 @@ python3 tests/standby-test.py
 python3 tests/records-test.py
 python3 tests/stars-test.py
 python3 tests/palette-test.py
+python3 tests/companion-test.py
+python3 tests/tabs-test.py /path/to/node_modules
+python3 tests/client.py /path/to/node_modules
 python3 tests/performance.py
 npm pack --ignore-scripts
 ```
