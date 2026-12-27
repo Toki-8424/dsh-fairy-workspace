@@ -29,7 +29,9 @@ async function test(){
  q('.fw-profile input[type=checkbox]').click();await wait();check(!JSON.parse(localStorage.getItem('fairy-workspace.display.v1')).quota,'quota');q('[data-skin=blue]').click();await wait();check(document.documentElement.dataset.evaPalette==='blue','palette');q('.fw-profile .fz3-set-linkbtn').click();await wait();check(q('.fz3-brandname b').textContent==='Fairy','reset');
  view.unmount();clean.reverse().forEach(fn=>fn?.());check(!q('style[data-plugin],.evf-stars')&&!document.documentElement.style.getPropertyValue('--fw-name'),'dispose');out.textContent='PASS'
 }test().catch(e=>out.textContent=e.stack)</script>'''
-with tempfile.TemporaryDirectory() as temp:
- f=Path(temp)/'test.html';f.write_text(html)
- r=subprocess.run([chrome,'--headless','--disable-background-networking','--disable-gpu','--no-first-run','--user-data-dir='+temp+'/chrome','--virtual-time-budget=3200','--dump-dom',f.as_uri()],capture_output=True,text=True,timeout=25,check=True)
- result=r.stdout.split('<output>')[1].split('</output>')[0];print(result);assert result=='PASS'
+for key in ['uiSession:sessionStatus','uiSession.sessionStatus']:
+ with tempfile.TemporaryDirectory() as temp:
+  f=Path(temp)/'test.html';f.write_text(html.replace('uiSession.sessionStatus',key))
+  print(key)
+  r=subprocess.run([chrome,'--headless','--disable-background-networking','--disable-gpu','--no-first-run','--user-data-dir='+temp+'/chrome','--virtual-time-budget=3200','--dump-dom',f.as_uri()],capture_output=True,text=True,timeout=25,check=True)
+  result=r.stdout.split('<output>')[1].split('</output>')[0];print(result);assert result=='PASS'

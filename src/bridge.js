@@ -94,7 +94,7 @@ function EvaWorkspaceEntry({host}) {
     let timer
     function connect() {
       const get = name => host.get(name)
-      const sources = [get('workspaces')?.list,get('sessions')?.list,get('uiSession.sessionStatus'),get('uiWorkspace')]
+      const sources = [get('workspaces')?.list,get('sessions')?.list,get('uiSession:sessionStatus') ?? get('uiSession.sessionStatus'),get('uiWorkspace')]
       if (sources.every(Boolean)) set(sources)
       else timer=setTimeout(connect,1500)
     }
