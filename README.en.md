@@ -14,6 +14,10 @@ Switch between Onyx and Star Blue, pin your work to a row of session tabs, searc
 
 ## Built-in task panel
 
+The centered eye stays visible during standby and solo work. The graph expands while a subagent runs or needs confirmation and closes when the last one finishes. Completed sessions stay in DSH.
+
+For future updates, select **Watch → Custom → Releases → Apply** on GitHub or subscribe to the [release feed](https://github.com/Toki-8424/dsh-fairy-workspace/releases.atom). Install the latest package over the existing version to keep your preferences.
+
 Open a conversation and select 任务管理 (the stacked layers icon) next to 全部. Shift-click for the floating view. Click an agent card to open its session or collapse a branch with the minus button. Fairy reads session relationships and status directly from DSH. Better Sidebar is optional. The floating chat eye defaults to off and respects saved preferences.
 
 ![Task panel with sample sessions](screenshots/06-task-panel.png)
