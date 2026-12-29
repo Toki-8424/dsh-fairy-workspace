@@ -1136,6 +1136,7 @@
         })
 
         guard('display', () => ctx.effect(installProfile))
+        guard('running', () => ctx.effect(installRunningEye))
         guard('updates', () => ctx.effect(()=>startUpdates(ctx)))
         guard('eva-palette', () => ctx.effect(installEvaPalette))
         guard('eva-network', () => ctx.effect(installEvaNetwork))

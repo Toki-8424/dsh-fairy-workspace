@@ -56,7 +56,7 @@ function ProfilePanel(){
     h('div',{className:'fw-companion-controls'},check('companion','工作陪伴语'),current.companion&&h('label',null,'风格',
       h('select',{value:current.companionStyle,onChange:e=>save({companionStyle:e.target.value})},
         Object.entries(companionStyles).map(([value,label])=>h('option',{key:value,value},label))))),
-    h('div',{className:'fz3-set-desc'},'每次新任务在右侧眼徽下显示一句随机提示。文案保存在本地，不消耗模型额度。'))
+    h('div',{className:'fz3-set-desc'},'开启后，右侧眼徽下会显示提示，聊天状态栏每 15 秒换一句。关闭后聊天栏保留助手名称和计时。文案由本机提供，不消耗模型额度。'))
 }
 function DisplayHint(){
   const prefs=useIdentity()

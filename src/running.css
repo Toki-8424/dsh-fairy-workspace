@@ -1,0 +1,16 @@
+[data-chat-running] > span:has(> .fw-running) > :not(.fw-running){display:none}
+[data-chat-running][data-holding] .fw-running{display:none}
+.fw-running{display:inline-flex;align-items:center;min-width:0;gap:6px;color:#87d9ff;white-space:nowrap}
+html[data-eva-palette=onyx] .fw-running{color:#d4ef55}
+.fw-running-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fw-running-time{flex:none;font-variant-numeric:tabular-nums;color:#9aaec7;font-size:.93em}
+.fw-running-time:not(:empty)::before{content:'·';margin:0 8px 0 2px}
+.fw-running-eye{flex:none;width:calc(18px + var(--dsh-content-font-delta,0px));aspect-ratio:1;filter:drop-shadow(0 0 1.2px #78caffbb);line-height:0}
+.fw-running-eye svg{display:block;width:100%;height:100%;transform-origin:center}
+.fw-running-eye [id$='-fz3-lid-edge']{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .fw-running-eye svg{animation:evn-breathe 4s ease-in-out infinite alternate}
+  .fw-running-eye [id$='-eye-anatomy']{transform-box:fill-box;transform-origin:center;animation:evnBlink 9s 5s infinite}
+  .fw-running-eye :is([id$='-iris-outer'],[id$='-iris-blue'],[id$='-pupil'],[id$='-highlight']){--look:13px;animation:evn-look 10.8s ease-in-out infinite}
+  .fw-running-eye [id$='-highlight']{--look:6.5px}
+}
